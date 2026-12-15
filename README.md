@@ -34,6 +34,8 @@ Express server for Local Theatre app calendar and blog content.
   - health/info payload.
 - `GET /calendar`
   - returns parsed `all_movies.json`.
+- `GET /calendar/music`
+  - returns parsed `all_music.json` with the venue room on each music event.
 
 ## Blog API
 Base URL examples below assume local server: `http://localhost:3000`
@@ -203,8 +205,8 @@ The scheduled GitHub workflow runs every six hours over SSH, using the same
 directory and `venv` environment as the deployment workflow. For AWS, these
 secrets must point to the instance serving the API. Use one schedule per
 installation. The GitHub Actions **Scrape Theatres** workflow can also be
-run manually. Deployments refresh missing files and movie files older than
-six hours, then check the local and public calendar endpoints.
+run manually. Deployments refresh missing calendar files and listings older than
+six hours, then check both the local and public cinema and music feeds.
 
 The scraper identifies itself as `TorontoCalendar`, checks robots.txt, spaces
 requests to the same host at least four seconds apart, and respects longer

@@ -143,21 +143,22 @@ app.get("/", (req, res) => {
   });
 });
 
-app.get("/calendar", (req, res) => {
-  const filePath = path.join(__dirname, "all_movies.json");
-
-  fs.readFile(filePath, "utf8", (err, data) => {
-    if (err) {
-      console.error(err); // Good for debugging on the server
-      return res.status(500).json({ error: "Failed to load payload" });
-    }
+function calendarFile(filename) {
+  return async (_req, res) => {
     try {
-      res.json(JSON.parse(data));
-    } catch (parseErr) {
-      res.status(500).json({ error: "Invalid JSON format in file" });
+      const data = await fs.promises.readFile(path.join(__dirname, filename), 'utf8');
+      const events = JSON.parse(data);
+      if (!Array.isArray(events)) throw new Error('Expected a calendar array');
+      res.json(events);
+    } catch (error) {
+      console.error(`Failed to load ${filename}`, error);
+      res.status(503).json({ error: 'Calendar temporarily unavailable' });
     }
-  });
-});
+  };
+}
+
+app.get('/calendar', calendarFile('all_movies.json'));
+app.get('/calendar/music', calendarFile('all_music.json'));
 
 app.get('/api/blog/posts', (req, res) => {
   const posts = readBlogPosts()
