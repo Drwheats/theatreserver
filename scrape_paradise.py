@@ -231,15 +231,17 @@ def scrape_paradise(client, today):
 def scrape_revue(client, today):
     url = "https://revuecinema.ca/calendar/"
     page = client.fetch(url)
-    for match in re.finditer(r"""\b(?:events|["']events["'])\s*:\s*(?=\[)""", page):
+    for match in re.finditer(r"""(?:\bevents|["']events["'])\s*:\s*(?=\[)""", page):
         try:
             events, _ = json.JSONDecoder().raw_decode(page, match.end())
         except ValueError:
             continue
         for event in events:
             if isinstance(event, dict):
-                yield timed_listing(event.get("title"), event.get("start"), event.get("end"),
+                row = timed_listing(event.get("title"), event.get("start"), event.get("end"),
                                     urljoin(url, event.get("url") or ""), event.get("runtime"))
+                if row:
+                    yield row
 
 
 def scrape_imagine_carlton(client, today):
@@ -295,14 +297,18 @@ def scrape_innis(client, today):
         raise ValueError("Missing Innis event list")
     for card in cards:
         for anchor in card.select("a[href]"):
+            if card.name == "section" and anchor.find_parent("section", class_="elementor-section") is not card:
+                continue
             title = text(anchor)
             if not re.search(r"\b(?:free friday films?|film (?:screening|showcase|festival)|cinssu)\b", title, re.I):
                 continue
             title = re.sub(r"^(?:CINSSU presents:?\s*)?Free Friday Films?\s*[:–—-]*\s*", "", title, flags=re.I)
             details = text(card)
             start = TIME.search(details)
-            if start:
-                yield listing(title, innis_date(details, today), start[0], urljoin(url, anchor["href"]))
+            day = innis_date(details, today)
+            if not start or not day:
+                raise ValueError(f"Missing Innis screening date or time for {title}")
+            yield listing(title, day, start[0], urljoin(url, anchor["href"]))
 
 
 def scrape_fox(client, today):
@@ -363,7 +369,7 @@ def tracker_screenings(page):
         marker = "self.__next_f.push("
         if marker in body:
             chunk, _ = decoder.raw_decode(body.split(marker, 1)[1].lstrip())
-            if chunk[0] == 1 and isinstance(chunk[1], str):
+            if len(chunk) >= 2 and chunk[0] == 1 and isinstance(chunk[1], str):
                 chunks.append(chunk[1])
     payload = "".join(chunks)
     match = re.search(r'"screenings"\s*:\s*(?=\[)', payload)
@@ -382,6 +388,8 @@ def read_tracker(client, today):
         try:
             page = client.fetch(f"{TRACKER}?month={month:%Y-%m}")
             for item in tracker_screenings(page):
+                if not isinstance(item, dict):
+                    continue
                 theatre = item.get("theatre") or {}
                 slug = theatre.get("slug")
                 if slug not in TRACKER_SLUGS.values():
@@ -446,7 +454,7 @@ def update_group(path, sources, kind, client, today, tracker, warnings):
             if not scrape and tracker_errors:
                 error = "incomplete monthly calendar"
         except Exception as exc:
-            error = str(exc)
+            error = f"{type(exc).__name__}: {exc}"
         rows = normalize(dict(row, source=name) for row in raw if row)
         if not rows and name != "Innis College":
             error = error or "no usable screenings"

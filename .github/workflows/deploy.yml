@@ -1,4 +1,4 @@
-name: Deploy to Oracle VM
+name: Deploy theatre server
 
 on:
   push:
@@ -17,10 +17,24 @@ jobs:
           username: deploy
           key: ${{ secrets.OCI_SSH_KEY }}
           script: |
+            set -e
             cd /var/www/theatreserver
             git fetch origin main
             git reset --hard origin/main
             npm install
-            pm2 restart theatreserver
             python3 -m venv venv
             ./venv/bin/pip install -r requirements.txt
+            ./venv/bin/python -m unittest discover -s tests
+            if pm2 describe theatreserver >/dev/null 2>&1; then
+              pm2 restart theatreserver
+            else
+              pm2 start server.js --name theatreserver
+            fi
+            curl -fsS --retry 5 --retry-connrefused --retry-delay 2 --max-time 10 http://127.0.0.1:3000/
+            if [ ! -s all_movies.json ] || [ -n "$(find all_movies.json -mmin +360 -print)" ]; then
+              ./venv/bin/python scrape_paradise.py
+            fi
+            curl -fsS --max-time 10 http://127.0.0.1:3000/calendar -o /dev/null
+
+      - name: Verify the public calendar
+        run: curl -fsS --retry 3 --retry-delay 5 --max-time 20 https://api.ben.place/calendar -o /dev/null

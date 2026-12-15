@@ -146,42 +146,80 @@ VITE_API_BASE=http://localhost:3000
 Then run frontend normally.
 
 ## Scraper
-Run:
-- `python3 scrape_paradise.py`
 
-It writes `all_movies.json` and prints a per-theatre entry count summary.
-It also writes `all_music.json` for local music events.
+Use Python 3.10+ on Linux or macOS with timezone data for `America/Toronto`.
+Run these commands from the repository root.
 
-Output entries include:
-- `event_type: "cinema"` for movie/theatre sources
-- `event_type: "music"` for `scrape_local_music` sources
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m unittest discover -s tests
+.venv/bin/python scrape_paradise.py
+```
 
-### Matrix Alerts
-The scraper can post success/failure alerts to a Matrix room using env vars.
+The tests use offline fixtures. The last command contacts the listing providers
+and replaces `all_movies.json` and `all_music.json` beside `server.js`. Express
+reads the movie file for every `GET /calendar` request. No restart is needed
+when just the listings change.
 
-1. Copy `.env.example` to `.env` and set values:
-   - `MATRIX_HOMESERVER_URL`
-   - `MATRIX_ROOM_ID`
-   - `MATRIX_ACCESS_TOKEN`
-2. Run scraper normally:
-   - `python3 scrape_paradise.py`
+### Calendar data
 
-If env vars are present, the script sends:
-- Success summary (entry counts + duration)
-- Failure message (exception type + message)
+The API returns one row per performance, sorted by Toronto date and time.
+The day view matches the theatre name in `source` and reads `showtime` as an
+integer in 24-hour HHMM format. It treats zero as TBD, so the scraper omits
+unknown times and exact midnight. Missing runtimes use zero minutes.
 
-### Adding New Scrapers
-- Add your scraper function in `scrape_paradise.py`.
-- Register it in one of:
-  - `MOVIE_SCRAPER_SOURCES`
-  - `MUSIC_SCRAPER_SOURCES`
-- Format: `("Source Name", "scrape_function_name")`
+```json
+{
+  "source": "The Paradise",
+  "title": "Winter Light",
+  "date": "2026-12-15",
+  "showtime": 1800,
+  "runtime": 80,
+  "link": "https://paradiseonbloor.com/movies/winter-light/",
+  "event_type": "cinema"
+}
+```
 
-### Hot Docs (Puppeteer) on Linux/ARM
-- Hot Docs scraping uses Puppeteer against `boxoffice.hotdocs.ca`.
-- On ARM servers, set a system Chrome/Chromium path:
-  - `export PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser`
-  - or `export PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium`
+| Source | Schedule |
+| --- | --- |
+| The Paradise | Current monthly calendar plus dated Coming Soon performances |
+| Revue Cinema | Embedded calendar, with no per-film detail requests |
+| TIFF Lightbox and Hot Docs | Current and following months from [Toronto Film Tracker](https://whats-screening-to.ca/) |
+| Imagine Cinemas : Carlton | Up to seven days of published showtimes |
+| Innis College | Free Friday Films and film events on the college calendar |
+| Fox Theatre | Up to five pages of the public date view, through 14 days ahead |
+| The Great Hall | Separate music file with `event_type` set to `music` and a `venue` field |
+
+The shared calendar supplies public listings for two venues whose ticketing
+sites returned challenges. Its coverage can differ from the venues' own
+calendars. When no event URL is supplied, the link opens the venue's calendar.
+The same data can fill missing days if another supported cinema fails.
+
+### Scheduling and failures
+
+The scheduled GitHub workflow runs every six hours over SSH, using the same
+`OCI_HOST` and `OCI_SSH_KEY` secrets, `deploy` user, `/var/www/theatreserver`
+directory and `venv` environment as the deployment workflow. For AWS, these
+secrets must point to the instance serving the API. Use one schedule per
+installation. The GitHub Actions **Scrape Theatres** workflow can also be
+run manually. Deployments refresh missing files and movie files older than
+six hours, then check the local and public calendar endpoints.
+
+The scraper identifies itself as `TorontoCalendar`, checks robots.txt, spaces
+requests to the same host at least four seconds apart, and respects longer
+crawl delays. Challenges and rate limits stop requests to that host. Keep
+`.calendar-backoff.json` between runs so Retry-After deadlines and the default
+24-hour cooldown survive restarts. The `.calendar.lock` file prevents overlap.
+
+A partial run keeps valid prior listings for missing days at affected venues,
+reports the affected sources, and exits with status 1. Each file is replaced
+atomically only when it has fresh listings. A run with no fresh data for a
+file leaves the entire existing file in place. Check the workflow summary
+for warnings and the dates in `GET /calendar` for freshness.
+
+Optional Matrix alerts use `MATRIX_HOMESERVER_URL`, `MATRIX_ROOM_ID`, and
+`MATRIX_ACCESS_TOKEN` from the environment or the server's `.env` file.
 
 ## Operational Notes
 - Blog persistence is filesystem-based, not database-backed.

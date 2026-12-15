@@ -35,6 +35,8 @@ def atomic_json(path, data):
 
 
 def retry_at(header):
+    if not header:
+        return 0
     try:
         return time.time() + int(header)
     except (TypeError, ValueError):
@@ -70,7 +72,9 @@ class CalendarHTTP:
             blocked = response.status_code in (202, 401, 403, 429) or CHALLENGE.search(response.text[:8192])
             retry = response.headers.get("Retry-After")
             if blocked or retry:
-                self.until[host] = max(time.time() + (86400 if blocked and not retry else 0), retry_at(retry))
+                deadline = retry_at(retry)
+                now = time.time()
+                self.until[host] = deadline if deadline > now else now + 86400
                 atomic_json(self.state, self.until)
                 raise RuntimeError(f"{host} requested a pause or returned a challenge (HTTP {response.status_code})")
             if response.status_code != 200:
