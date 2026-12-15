@@ -148,3 +148,6 @@ __pycache__/
 
 # Ignore movie scraper output data
 all_movies.json
+# Persistent per-host cooldowns and local scraper lock
+.calendar-backoff.json
+.calendar.lock

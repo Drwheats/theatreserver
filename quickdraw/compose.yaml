@@ -1,0 +1,28 @@
+services:
+  game:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://quickdraw:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in quickdraw/.env}@db:5432/quickdraw
+      SECURE_COOKIE: ${SECURE_COOKIE:-0}
+    ports:
+      - "${GAME_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: quickdraw
+      POSTGRES_DB: quickdraw
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in quickdraw/.env}
+    volumes:
+      - game-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quickdraw -d quickdraw"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+volumes:
+  game-data:

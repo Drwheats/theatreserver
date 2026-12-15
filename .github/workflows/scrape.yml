@@ -8,21 +8,20 @@ on:
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Run scraper
+      - name: Refresh the files read by Express on the deployment host
+        uses: appleboy/ssh-action@v1
         env:
           MATRIX_HOMESERVER_URL: ${{ secrets.MATRIX_HOMESERVER_URL }}
           MATRIX_ROOM_ID: ${{ secrets.MATRIX_ROOM_ID }}
           MATRIX_ACCESS_TOKEN: ${{ secrets.MATRIX_ACCESS_TOKEN }}
-        run: python3 scrape_paradise.py
+        with:
+          host: ${{ secrets.OCI_HOST }}
+          username: deploy
+          key: ${{ secrets.OCI_SSH_KEY }}
+          envs: MATRIX_HOMESERVER_URL,MATRIX_ROOM_ID,MATRIX_ACCESS_TOKEN
+          script: |
+            set -e
+            cd /var/www/theatreserver
+            ./venv/bin/python scrape_paradise.py
