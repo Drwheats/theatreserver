@@ -103,6 +103,15 @@ class ParserTests(unittest.TestCase):
         self.assertEqual([(r["date"], r["title"]) for r in rows],
                          [("2027-01-08", "Test"), ("2027-01-15", "Test"), ("2027-01-16", "Film Showcase")])
 
+    def test_innis_incomplete_card_keeps_later_events(self):
+        page = """<div class="type-events e-loop-item"><a href="/tba">Film Festival</a></div>
+                  <div class="type-events e-loop-item">Feb 6 7:30 pm
+                     <a href="/showcase">Film Showcase</a></div>"""
+        rows = []
+        with self.assertRaisesRegex(ValueError, "Film Festival"):
+            rows.extend(app.scrape_innis(pages(page), DAY))
+        self.assertEqual([r["title"] for r in rows], ["Film Showcase"])
+
     def test_fox_matches_only_card_date_and_stops_stalled_pagination(self):
         page = json.dumps({"loaded_dates": ["2026-12-15"], "posts": """
           <div class="item" data-date="2026-12-15">

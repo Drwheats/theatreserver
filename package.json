@@ -19,8 +19,11 @@
     "start": "node server.js"
   },
   "dependencies": {
+    "compression": "^1.8.2",
     "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
     "express": "^4.21.2",
-    "multer": "^1.4.5-lts.2"
+    "express-rate-limit": "^8.7.6",
+    "multer": "^2.5.0"
   }
 }

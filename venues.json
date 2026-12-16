@@ -1,0 +1,14 @@
+{
+  "cinema": {
+    "The Paradise": { "scraper": "scrape_paradise", "tracker": "paradise" },
+    "Revue Cinema": { "scraper": "scrape_revue", "tracker": "revue" },
+    "TIFF Lightbox": { "tracker": "tiff" },
+    "Imagine Cinemas : Carlton": { "scraper": "scrape_imagine_carlton", "tracker": "imagine_carlton" },
+    "Innis College": { "scraper": "scrape_innis", "allowEmpty": true },
+    "Fox Theatre": { "scraper": "scrape_fox", "tracker": "fox" },
+    "Hot Docs": { "tracker": "hotdocs" }
+  },
+  "music": {
+    "The Great Hall": { "scraper": "scrape_local_music" }
+  }
+}

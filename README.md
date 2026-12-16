@@ -1,151 +1,76 @@
-# theatreserver
-Express server for Local Theatre app calendar and blog content.
+# Theatre server
 
-## Features
-- Calendar JSON endpoint used by the frontend.
-- File-backed blog CMS API (create, read, update, delete posts).
-- Blog image upload support.
-- SEO-friendly blog pages for crawler indexing.
-- `sitemap.xml` and `robots.txt` generation.
+Express serves the Toronto calendar API, blog editor API and public blog HTML.
+Use Node 20+ and one persistent server process. Run `npm ci`, `npm test` and
+`npm start` in this directory. The default port is 3000. The scraper below
+produces the two calendar files. Use `.env.example` to configure local overrides.
 
-## Tech Stack
-- Node.js + Express (`type: module`)
-- Multer for multipart image uploads
-- JSON file persistence (`data/blog_posts.json`)
+## Venue discovery and caching
 
-## Project Layout
-- `server.js`: main Express app and all routes.
-- `all_movies.json`: generated movie calendar payload.
-- `data/blog_posts.json`: blog post storage (auto-created).
-- `uploads/blog-images/`: uploaded image storage (auto-created).
+Edit `venues.json` to register a cinema or music venue. Each entry names a
+Python scraper function, a Toronto Film Tracker identifier, or both. Set
+`allowEmpty` only for venues that sometimes publish no dates. Run the scraper
+and restart the API after changing the registry. The frontend reads the names
+automatically, including venues awaiting their next listing.
 
-## Setup
-1. Install dependencies:
-   - `npm install`
-2. Configure blog auth token env var:
-   - `export BLOG_ADMIN_TOKEN="Zx7ZUXjoM9gn7W7p8omm"`
-3. Start the server:
-   - `npm start`
-3. Server listens on:
-   - `http://0.0.0.0:3000`
+| Endpoint | Format |
+| --- | --- |
+| `GET /calendar` and `GET /calendar/music` | Original arrays of events |
+| Either endpoint with `?include=sources` | Object with `sources` (venue names) and `events` (same array) |
 
-## Existing Calendar API
-- `GET /`
-  - health/info payload.
-- `GET /calendar`
-  - returns parsed `all_movies.json`.
-- `GET /calendar/music`
-  - returns parsed `all_music.json` with the venue room on each music event.
+The API keeps the serialized JSON and gzip versions in memory per file revision.
+It supports ETag revalidation, five minutes of browser caching and fifteen
+minutes of shared caching. Preserve the query string in any CDN cache key.
 
-## Blog API
-Base URL examples below assume local server: `http://localhost:3000`
+Requests are limited to 120 per minute per client IP by default. Health checks
+and CORS preflight are exempt. Set `REQUESTS_PER_MINUTE` to tune the limit.
+A 429 response includes Retry-After. Counters are local to one process.
+By default Express trusts only a loopback proxy. Configure `TRUST_PROXY` with
+the actual trusted proxy IPs or CIDRs, comma-separated, if needed. Have the
+trusted ingress restore the original visitor IP and sanitize forwarded headers.
+Verify that different visitors get independent limits behind your CDN and proxy.
 
-### Data Model
-Each post stores:
-- `id`: unique id string
-- `title`: post title
-- `slug`: URL-safe unique slug
-- `excerpt`: short summary
-- `content`: full text content
-- `seoTitle`: title used in metadata
-- `seoDescription`: description used in metadata
-- `imagePath`: server-relative image path (if uploaded)
-- `publishedAt`: ISO timestamp
-- `updatedAt`: ISO timestamp
-- `imageUrl`: absolute URL added in API responses
+## Blog and admin
 
-### Endpoints
-- `GET /api/blog/posts`
-  - returns all posts, newest first.
-- `GET /api/blog/posts/:slug`
-  - returns one post by slug.
-- `POST /api/blog/posts`
-  - creates a post.
-  - requires `Authorization: Bearer <BLOG_ADMIN_TOKEN>`
-  - content type: `multipart/form-data`
-  - required fields: `title`, `content`
-  - optional fields: `excerpt`, `slug`, `seoTitle`, `seoDescription`, `image`
-- `PUT /api/blog/posts/:id`
-  - updates post by id.
-  - requires `Authorization: Bearer <BLOG_ADMIN_TOKEN>`
-  - content type: `multipart/form-data`
-  - supports same fields as create.
-- `DELETE /api/blog/posts/:id`
-  - requires `Authorization: Bearer <BLOG_ADMIN_TOKEN>`
-  - deletes a post and its image file (if present).
+Deploy the API before deploying localtheatreapp. Vercel forwards `/blog`,
+`/blog/:slug`, `/sitemap.xml` and `/robots.txt` to Express. The article title,
+description, canonical URL, sharing tags, BlogPosting metadata and full text
+are present in the HTML. Use `PUBLIC_SITE_URL` for the canonical frontend origin
+and `PUBLIC_API_URL` for the API and image origin. For local testing use
+`http://localhost:5173` and `http://localhost:3000` respectively.
 
-### Example: Create Post with Image
-```bash
-curl -X POST "http://localhost:3000/api/blog/posts" \
-  -H "Authorization: Bearer Zx7ZUXjoM9gn7W7p8omm" \
-  -F "title=TIFF Hidden Gems" \
-  -F "content=Long-form content here..." \
-  -F "excerpt=Quick summary for cards" \
-  -F "seoTitle=TIFF Hidden Gems You Shouldn't Miss" \
-  -F "seoDescription=A curated list of TIFF hidden gems." \
-  -F "image=@/absolute/path/to/image.jpg"
+Open `https://calendar.ben.place/admin` on the frontend. If `BLOG_ADMIN_TOKEN`
+is unset, the first API start generates a private key. Read it on the server
+as the deploy user in a private terminal.
+
+```sh
+cat /var/www/theatreserver/data/blog/admin-token
 ```
 
-### Example: Update Post
-```bash
-curl -X PUT "http://localhost:3000/api/blog/posts/<POST_ID>" \
-  -H "Authorization: Bearer Zx7ZUXjoM9gn7W7p8omm" \
-  -F "title=Updated title" \
-  -F "content=Updated content"
-```
+Alternatively set a long random `BLOG_ADMIN_TOKEN` in the API environment only.
+The previously published example and values shorter than 20 characters disable
+login. Replace any exposed key and restart the server with the updated
+environment. Never put the token in a frontend variable. The editor keeps the
+token in memory until sign-out or reload. Eight failed attempts in fifteen
+minutes trigger a separate login limit.
 
-### Example: Delete Post
-```bash
-curl -X DELETE "http://localhost:3000/api/blog/posts/<POST_ID>" \
-  -H "Authorization: Bearer Zx7ZUXjoM9gn7W7p8omm"
-```
+Use **New article** to write a title and plain text, with blank lines between
+paragraphs. Add an optional excerpt, cover (JPEG, PNG, WebP or GIF up to 8 MiB)
+and image description. **Search and sharing** sets the slug, search title and
+description. Publishing is immediate. Keep the slug unchanged when editing to
+preserve links.
 
-## SEO / Indexing Routes
-- `GET /blog`
-  - HTML blog index page with links to each post.
-- `GET /blog/:slug`
-  - HTML detail page for one post.
-  - includes canonical link and Open Graph metadata.
-- `GET /sitemap.xml`
-  - includes `/blog` and each `/blog/:slug` URL.
-- `GET /robots.txt`
-  - allows crawling and points crawlers to sitemap.
+Public JSON is available at `GET /api/blog/posts` and
+`GET /api/blog/posts/:slug`. The editor sends a bearer token to
+`GET /api/blog/admin`, `POST /api/blog/posts`, and
+`PUT` or `DELETE /api/blog/posts/:id`. Use multipart form data for images.
 
-## Static Uploads
-- Uploaded files are served from:
-  - `GET /uploads/blog-images/<filename>`
-
-## CORS
-Whitelist currently includes:
-- `https://calendar.ben.place`
-- `http://localhost:3000`
-- `http://localhost:5173`
-
-If you deploy frontend/backend on different domains, add frontend origin to `whitelist` in `server.js`.
-
-## Frontend Integration (localtheatreapp)
-Frontend at `/home/ben/Programming/localtheatreapp` now uses this blog backend directly.
-
-### Frontend changes made
-- `src/Components/BlogView.tsx`
-  - now calls `GET /api/blog/posts`
-  - links posts by slug: `/blog/<slug>`
-- `src/Components/BlogPage.tsx`
-  - now calls `GET /api/blog/posts/:slug`
-  - uses `useParams()` instead of URL splitting
-- `src/main.tsx`
-  - blog detail route changed to `/blog/:slug`
-
-### API base URL used by frontend
-- Uses `VITE_API_BASE` when provided.
-- Falls back to `https://api.ben.place` if not set.
-
-For local development, set this in `/home/ben/Programming/localtheatreapp/.env`:
-```env
-VITE_API_BASE=http://localhost:3000
-```
-
-Then run frontend normally.
+Keep `data/blog/` and `uploads/blog-images/` on persistent storage. Back up
+both privately. The deploy workflow preserves legacy `data/blog_posts.json`
+before resetting tracked files. A manual deployment must copy the old posts
+to `data/blog/posts.json` first if they exist only on the server. New writes
+replace the ignored posts file atomically. Multiple workers or instances would
+require a shared data store and rate limiter.
 
 ## Scraper
 
@@ -160,8 +85,7 @@ python3 -m venv .venv
 ```
 
 The tests use offline fixtures. The last command contacts the listing providers
-and replaces `all_movies.json` and `all_music.json` beside `server.js`. Express
-reads the movie file for every `GET /calendar` request. No restart is needed
+and replaces `all_movies.json` and `all_music.json` beside `server.js`. Express detects file replacement on the next request. No restart is needed
 when just the listings change.
 
 ### Calendar data
@@ -222,16 +146,3 @@ for warnings and the dates in `GET /calendar` for freshness.
 
 Optional Matrix alerts use `MATRIX_HOMESERVER_URL`, `MATRIX_ROOM_ID`, and
 `MATRIX_ACCESS_TOKEN` from the environment or the server's `.env` file.
-
-## Operational Notes
-- Blog persistence is filesystem-based, not database-backed.
-- Back up `data/blog_posts.json` and `uploads/blog-images/`.
-- On multi-instance deployments, move storage to shared object storage/database.
-- Blog write endpoints require `BLOG_ADMIN_TOKEN`.
-
-## Quick Smoke Checklist
-1. `npm start` in this repo.
-2. `GET /api/blog/posts` returns JSON array.
-3. `POST /api/blog/posts` with image succeeds.
-4. `GET /blog/<slug>` returns HTML with correct metadata.
-5. Frontend `Blog` view loads posts from this backend.

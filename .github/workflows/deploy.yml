@@ -24,20 +24,28 @@ jobs:
             if [ -s all_music.json ] && ! git diff --quiet HEAD -- all_music.json; then
               cp -p all_music.json .music-before-deploy.json
             fi
+            # Migrate live posts before resetting the old tracked file.
+            if [ -s data/blog_posts.json ] && [ ! -e data/blog/posts.json ]; then
+              mkdir -p -m 700 data/blog
+              install -m 600 data/blog_posts.json data/blog/posts.tmp
+              mv data/blog/posts.tmp data/blog/posts.json
+            fi
             git reset --hard origin/main
             if [ -s .music-before-deploy.json ]; then
               mv .music-before-deploy.json all_music.json
             fi
-            npm install
+            npm ci
+            npm test
             python3 -m venv venv
             ./venv/bin/pip install -r requirements.txt
             ./venv/bin/python -m unittest discover -s tests
             if pm2 describe theatreserver >/dev/null 2>&1; then
-              pm2 restart theatreserver
+              pm2 restart theatreserver --update-env
             else
               pm2 start server.js --name theatreserver
             fi
             curl -fsS --retry 5 --retry-connrefused --retry-delay 2 --max-time 10 http://127.0.0.1:3000/
+            curl -fsS --max-time 10 http://127.0.0.1:3000/blog -o /dev/null
             if [ ! -s all_movies.json ] || [ ! -s all_music.json ] || [ -n "$(find all_movies.json all_music.json -mmin +360 -print)" ]; then
               ./venv/bin/python scrape_paradise.py
             fi

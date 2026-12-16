@@ -295,6 +295,7 @@ def scrape_innis(client, today):
     cards = soup.select(".e-loop-item.type-events") or soup.select("section.elementor-section")
     if not cards:
         raise ValueError("Missing Innis event list")
+    incomplete = []
     for card in cards:
         for anchor in card.select("a[href]"):
             if card.name == "section" and anchor.find_parent("section", class_="elementor-section") is not card:
@@ -307,8 +308,11 @@ def scrape_innis(client, today):
             start = TIME.search(details)
             day = innis_date(details, today)
             if not start or not day:
-                raise ValueError(f"Missing Innis screening date or time for {title}")
+                incomplete.append(title)
+                continue
             yield listing(title, day, start[0], urljoin(url, anchor["href"]))
+    if incomplete:
+        raise ValueError(f"Missing Innis screening date or time for {incomplete}")
 
 
 def scrape_fox(client, today):
@@ -408,25 +412,27 @@ def read_tracker(client, today):
     return by_slug, errors
 
 
-TRACKER_SLUGS = {
-    "The Paradise": "paradise",
-    "Revue Cinema": "revue",
-    "TIFF Lightbox": "tiff",
-    "Imagine Cinemas : Carlton": "imagine_carlton",
-    "Fox Theatre": "fox",
-    "Hot Docs": "hotdocs",
-}
-# None indicates a venue supplied directly by the shared monthly calendar.
-MOVIE_SCRAPER_SOURCES = {
-    "The Paradise": scrape_paradise,
-    "Revue Cinema": scrape_revue,
-    "TIFF Lightbox": None,
-    "Imagine Cinemas : Carlton": scrape_imagine_carlton,
-    "Innis College": scrape_innis,
-    "Fox Theatre": scrape_fox,
-    "Hot Docs": None,
-}
-MUSIC_SCRAPER_SOURCES = {"The Great Hall": scrape_local_music}
+# Shared with Express, including venues with no currently announced dates.
+VENUES = json.loads((ROOT / "venues.json").read_text(encoding="utf-8"))
+TRACKER_SLUGS = {name: spec["tracker"] for group in VENUES.values()
+                 for name, spec in group.items() if spec.get("tracker")}
+
+
+def registered_sources(kind):
+    sources = {}
+    for name, spec in VENUES[kind].items():
+        fn = spec.get("scraper")
+        if fn and fn.startswith("scrape_") and callable(globals().get(fn)):
+            sources[name] = globals()[fn]
+        elif not fn and spec.get("tracker"):
+            sources[name] = None
+        else:
+            raise ValueError(f"Missing scraper for {name}")
+    return sources
+
+
+MOVIE_SCRAPER_SOURCES = registered_sources("cinema")
+MUSIC_SCRAPER_SOURCES = registered_sources("music")
 
 
 def update_group(path, sources, kind, client, today, tracker, warnings):
@@ -456,7 +462,7 @@ def update_group(path, sources, kind, client, today, tracker, warnings):
         except Exception as exc:
             error = f"{type(exc).__name__}: {exc}"
         rows = normalize(dict(row, source=name) for row in raw if row)
-        if not rows and name != "Innis College":
+        if not rows and not VENUES[kind].get(name, {}).get("allowEmpty"):
             error = error or "no usable screenings"
         if error and scrape and shared:
             covered = {r["date"] for r in rows}

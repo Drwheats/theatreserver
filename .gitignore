@@ -151,3 +151,7 @@ all_movies.json
 # Persistent per-host cooldowns and local scraper lock
 .calendar-backoff.json
 .calendar.lock
+
+# Runtime blog data, admin credential and uploaded images
+data/blog/
+uploads/blog-images/
