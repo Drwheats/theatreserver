@@ -22,6 +22,28 @@ const styles = `
   @media(prefers-color-scheme:dark){body{background:#191725;color:#f9fafb}.card{background:#282433;border-color:#493347}time,a{color:#f9a8d4}}
 `;
 
+export function busyPage(site, seconds) {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Too many requests</title><style>${styles}</style></head>
+    <body><main><article class="card">
+    <img src="${escape(site)}/angry-clock.svg" alt="Angry alarm clock" style="width:54px">
+    <h2>Too many requests</h2>
+    <p id="wait">Try again in <span role="timer">${seconds}</span> seconds.</p>
+    <a href="">Reload this page</a></article></main>
+    <script>
+      const until = Date.now() + ${seconds} * 1000;
+      const timer = setInterval(() => {
+        const left = Math.ceil((until - Date.now()) / 1000);
+        if (left > 0) document.querySelector('[role=timer]').textContent = left;
+        else {
+          clearInterval(timer);
+          document.getElementById('wait').textContent = 'You can try again now.';
+        }
+      }, 1000);
+    </script></body></html>`;
+}
+
 function layout({ title, description, canonical, content, post, image }) {
   const structured = post && {
     '@context': 'https://schema.org', '@type': 'BlogPosting',

@@ -73,7 +73,11 @@ test('request limit separates clients behind a trusted proxy', async t => {
   assert.equal((await make('192.0.2.1')).status, 200);
   const blocked = await make('192.0.2.1');
   assert.equal(blocked.status, 429);
+  assert.equal(blocked.headers.get('x-ratelimit-scope'), 'all');
   assert.ok(Number(blocked.headers.get('retry-after')) > 0);
+  const html = await get('/blog/example', { headers: { 'X-Forwarded-For': '192.0.2.1', Accept: 'text/html' } });
+  assert.equal(html.status, 429);
+  assert.match(await html.text(), /angry-clock.svg/);
   assert.equal((await make('192.0.2.2')).status, 200);
 });
 
@@ -142,4 +146,96 @@ test('publish, render HTML and metadata, edit, restart and delete', async t => {
   assert.equal((await restart(edit, { method: 'DELETE', headers: auth })).status, 200);
   assert.equal((await restart(article)).status, 404);
   assert.equal((await restart(post.imagePath)).status, 404);
+});
+
+const moviePath = (title = 'Festival: Test (2026)') => '/api/movies/details?' +
+  new URLSearchParams({ kind: 'cinema', source: 'Revue Cinema', title });
+
+function filmFixture(t) {
+  const directory = fixture(t);
+  fs.writeFileSync(path.join(directory, 'all_movies.json'), JSON.stringify([
+    { source: 'Revue Cinema', title: 'Festival: Test (2026)', runtime: 0 },
+  ]));
+  fs.writeFileSync(path.join(directory, 'all_cineplex.json'), JSON.stringify([
+    { source: 'Varsity', title: 'Test', runtime: 120 },
+  ]));
+  return directory;
+}
+
+test('only published films reach TMDB, simultaneous requests share a lookup and responses omit credentials', async t => {
+  const directory = filmFixture(t);
+  const tmdbKey = randomBytes(16).toString('hex');
+  const calls = [];
+  const tmdbFetch = async (url, options) => {
+    assert.equal(url.origin, 'https://api.themoviedb.org');
+    assert.equal(options.redirect, 'error');
+    assert.ok(url.searchParams.get('api_key') === tmdbKey);
+    calls.push(url.pathname);
+    if (url.pathname === '/3/movie/7') return Response.json({ runtime: 93 });
+    assert.equal(url.searchParams.get('query'), 'Test');
+    await new Promise(resolve => setTimeout(resolve, 25));
+    return Response.json({ results: [{
+      id: 7, overview: 'A film', release_date: '2026-01-01', genre_ids: [18], privateField: tmdbKey,
+    }] });
+  };
+  const get = await serve(t, directory, { tmdbKey, tmdbFetch });
+  assert.equal((await get(moviePath('Unlisted'))).status, 404);
+  assert.equal((await get('/api/movies/details?kind=music&source=x&title=y')).status, 400);
+  assert.equal(calls.length, 0);
+  const responses = await Promise.all([get(moviePath()), get(moviePath())]);
+  responses.push(await get(moviePath()));
+  for (const response of responses) {
+    assert.equal(response.status, 200);
+    assert.ok(!JSON.stringify([...response.headers]).includes(tmdbKey));
+    assert.deepEqual(await response.json(), {
+      overview: 'A film', release_date: '2026-01-01', genre_ids: [18], runtime: 93,
+    });
+  }
+  assert.deepEqual(calls, ['/3/search/movie', '/3/movie/7']);
+  const cineplex = await get('/api/movies/details?kind=cineplex&source=Varsity&title=Test');
+  assert.equal((await cineplex.json()).overview, 'A film');
+  assert.deepEqual(calls, ['/3/search/movie', '/3/movie/7', '/3/search/movie']);
+  fs.writeFileSync(path.join(directory, 'all_movies.json'), '[]');
+  assert.equal((await get(moviePath())).status, 404);
+});
+
+test('movie throttling is per IP, exposes retry time and leaves calendars available', async t => {
+  const get = await serve(t, filmFixture(t), {
+    tmdbKey: 'test', movieRequestsPerMinute: 1, tmdbFetch: async () => Response.json({ results: [] }),
+  });
+  const lookup = ip => get(moviePath(), { headers: { 'X-Forwarded-For': ip, Origin: site } });
+  assert.equal((await lookup('192.0.2.1')).status, 200);
+  const limited = await lookup('192.0.2.1');
+  assert.equal(limited.status, 429);
+  assert.equal(limited.headers.get('x-ratelimit-scope'), 'movies');
+  assert.match(limited.headers.get('access-control-expose-headers'), /Retry-After/);
+  assert.ok(Number(limited.headers.get('retry-after')) > 0);
+  assert.equal(limited.headers.get('cache-control'), 'no-store');
+  assert.equal((await lookup('192.0.2.2')).status, 200);
+  assert.equal((await get('/calendar', { headers: { 'X-Forwarded-For': '192.0.2.1' } })).status, 200);
+});
+
+test('upstream cooldown is honored, failures never forward the upstream URL', async t => {
+  const directory = filmFixture(t);
+  let calls = 0;
+  const get = await serve(t, directory, { tmdbKey: 'test', tmdbFetch: async () => {
+    calls++;
+    return new Response('Private upstream error', { status: 429, headers: { 'Retry-After': '90' } });
+  } });
+  for (let i = 0; i < 2; i++) {
+    const res = await get(moviePath());
+    assert.equal(res.status, 429);
+    assert.ok(Number(res.headers.get('Retry-After')) >= 89);
+    assert.doesNotMatch(await res.text(), /Private/);
+  }
+  assert.equal(calls, 1);
+  const offline = await serve(t, directory, {
+    tmdbKey: 'test', tmdbFetch: async url => { throw new Error(String(url)); },
+  });
+  const response = await offline(moviePath());
+  assert.equal(response.status, 502);
+  assert.doesNotMatch(await response.text(), /api_key|themoviedb/);
+  const unconfigured = await serve(t, directory, { tmdbKey: '' });
+  assert.equal((await unconfigured(moviePath())).status, 503);
+  assert.equal((await unconfigured('/calendar')).status, 200);
 });

@@ -93,7 +93,8 @@ export function registerBlog(app, { directory, site, api, adminToken }) {
     limit: 8, windowMs: 15 * 60_000, skipSuccessfulRequests: true,
     requestWasSuccessful: (_req, res) => res.statusCode !== 401,
     standardHeaders: 'draft-7', legacyHeaders: false,
-    message: { error: 'Too many failed attempts. Please wait 15 minutes.' },
+    handler: (_req, res) => res.set('X-RateLimit-Scope', 'admin').status(429)
+      .json({ error: 'Too many failed attempts. Please wait 15 minutes.' }),
   });
   const authorize = [
     (_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); },

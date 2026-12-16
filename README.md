@@ -34,6 +34,29 @@ the actual trusted proxy IPs or CIDRs, comma-separated, if needed. Have the
 trusted ingress restore the original visitor IP and sanitize forwarded headers.
 Verify that different visitors get independent limits behind your CDN and proxy.
 
+## Movie details and request limits
+
+Store a [TMDB v3 API key](https://www.themoviedb.org/settings/api) as
+`TMDB_API_KEY` in the backend's ignored `.env`. Use the key alone, without
+an `api_key=` prefix. Keep this file readable only by the service user.
+For production, set the backend repository's Actions secret
+`TMDB_API_KEY` before deploying. The SSH workflow passes the key to PM2.
+Alternatively, set it in the server's `.env` and restart the service.
+Rotate keys previously published in client bundles or repository history.
+Remove old movie credentials from the frontend hosting environment.
+
+The client calls `GET /api/movies/details` with `kind`, `source` and `title`.
+Express verifies the movie against the cinema or Cineplex feed before
+requesting metadata. The server caches up to 1,000 lookups for six hours
+and shares concurrent requests. With no key, movie details return 503 and
+showtimes still work.
+
+The movie endpoint has a separate default of 20 requests per IP per minute.
+Set `MOVIE_REQUESTS_PER_MINUTE` to change it. The browser uses `Retry-After`
+and `X-RateLimit-Scope` on a 429 to display a countdown and pause affected
+requests. A movie limit leaves calendar browsing available. The server
+also observes TMDB's own retry period on upstream throttling.
+
 ## Blog and admin
 
 Deploy the API before deploying localtheatreapp. Vercel forwards `/blog`,

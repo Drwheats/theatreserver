@@ -12,7 +12,10 @@ jobs:
     steps:
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         with:
+          envs: TMDB_API_KEY
           host: ${{ secrets.OCI_HOST }}
           username: deploy
           key: ${{ secrets.OCI_SSH_KEY }}
@@ -39,6 +42,8 @@ jobs:
             python3 -m venv venv
             ./venv/bin/pip install -r requirements.txt
             ./venv/bin/python -m unittest discover -s tests
+            # Let dotenv use a server-local key when no Actions secret is configured.
+            if [ -z "${TMDB_API_KEY:-}" ]; then unset TMDB_API_KEY; fi
             if pm2 describe theatreserver >/dev/null 2>&1; then
               pm2 restart theatreserver --update-env
             else

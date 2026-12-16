@@ -26,14 +26,18 @@ function calendarFile(file, sources) {
     const [legacy, full] = await Promise.all([
       representation(events), representation({ sources: names, events }),
     ]);
-    snapshot = { revision, legacy, full };
+    snapshot = { revision, events, legacy, full };
     return snapshot;
   }
 
-  return async (req, res) => {
+  function load() {
+    pending ??= readSnapshot().finally(() => { pending = undefined; });
+    return pending;
+  }
+
+  async function serve(req, res) {
     try {
-      pending ??= readSnapshot().finally(() => { pending = undefined; });
-      const current = await pending;
+      const current = await load();
       const data = req.query.include === 'sources' ? current.full : current.legacy;
       res.type('json').vary('Accept-Encoding').set({
         'Cache-Control': 'public, max-age=300, s-maxage=900, stale-while-revalidate=60',
@@ -48,15 +52,25 @@ function calendarFile(file, sources) {
       console.error('Calendar read failed', error.message);
       return res.set('Cache-Control', 'no-store').status(503).json({ error: 'Calendar temporarily unavailable' });
     }
-  };
+  }
+  return { load, serve };
 }
 
 export function registerCalendars(app, directory, venues) {
+  const movies = new Map();
   for (const [kind, url, file] of [
     ['cinema', '/calendar', 'all_movies.json'],
     ['music', '/calendar/music', 'all_music.json'],
     ['cineplex', '/calendar/cineplex', 'all_cineplex.json'],
   ]) {
-    app.get(url, calendarFile(join(directory, file), Object.keys(venues[kind])));
+    const calendar = calendarFile(join(directory, file), Object.keys(venues[kind]));
+    app.get(url, calendar.serve);
+    if (kind !== 'music') movies.set(kind, calendar.load);
   }
+  return async (kind, source, title) => {
+    const load = movies.get(kind);
+    if (!load) return;
+    const { events } = await load();
+    return events.find(event => event.source === source && event.title === title);
+  };
 }
