@@ -3,22 +3,24 @@
 Express serves the Toronto calendar API, blog editor API and public blog HTML.
 Use Node 20+ and one persistent server process. Run `npm ci`, `npm test` and
 `npm start` in this directory. The default port is 3000. The scraper below
-produces the two calendar files. Use `.env.example` to configure local overrides.
+produces the three calendar files. Use `.env.example` to configure local overrides.
 
 ## Venue discovery and caching
 
-Edit `venues.json` to register a cinema or music venue. Use `scraper` for a
+Edit `venues.json` to register a venue. Use `scraper` for a
 Python function, `tracker` for a Toronto Film Tracker identifier, or both. For
 a single-stage music venue on EventsToronto, set `eventsToronto` to the venue
-URL slug. Set `allowEmpty` only for venues that sometimes publish no dates.
-Run the scraper
-and restart the API after changing the registry. The frontend reads the names
+URL slug. For Cineplex, use the theatre name as shown on Front Row Centre,
+`frontRow` for its Toronto URL slug and `cineplex` if its booking slug differs.
+Set `allowEmpty` only for venues that sometimes publish no dates. Run the
+scraper and restart the API after changing the registry. The frontend reads the names
 automatically, including venues awaiting their next listing.
 
 | Endpoint | Format |
 | --- | --- |
 | `GET /calendar` and `GET /calendar/music` | Original arrays of events |
-| Either endpoint with `?include=sources` | Object with `sources` (venue names) and `events` (same array) |
+| `GET /calendar/cineplex` | Cineplex screenings with presentation formats |
+| Any endpoint with `?include=sources` | Object with `sources` (venue names) and `events` (same array) |
 
 The API keeps the serialized JSON and gzip versions in memory per file revision.
 It supports ETag revalidation, five minutes of browser caching and fifteen
@@ -87,8 +89,9 @@ python3 -m venv .venv
 ```
 
 The tests use offline fixtures. The last command contacts the listing providers
-and replaces `all_movies.json` and `all_music.json` beside `server.js`. Express detects file replacement on the next request. No restart is needed
-when just the listings change.
+and replaces `all_movies.json`, `all_music.json` and `all_cineplex.json` beside
+`server.js`. Express detects file replacement on the next request. No restart
+is needed when just the listings change.
 
 ### Calendar data
 
@@ -133,6 +136,20 @@ sites returned challenges. Its coverage can differ from the venues' own
 calendars. When no event URL is supplied, the link opens the venue's calendar.
 The same data can fill missing days if another supported cinema fails.
 
+### Cineplex
+
+The **Cineplex** filter and **All events** include listings from Front Row
+Centre for [Varsity and VIP](https://www.frontrowcentre.com/cinema/ontario/toronto/cineplex-cinemas-varsity-and-vip/),
+[Yonge-Dundas and VIP](https://www.frontrowcentre.com/cinema/ontario/toronto/cineplex-cinemas-yonge-dundas-and-vip/)
+and [Scotiabank Theatre Toronto](https://www.frontrowcentre.com/cinema/ontario/toronto/scotiabank-theatre-toronto/).
+The **Cinema** filter retains the original venues.
+
+Each run requests one weekly page per theatre. The scraper uses Toronto dates,
+combines simultaneous formats in the `format` field, and sets `event_type` to
+`cineplex`. The screening link opens the corresponding date on the official
+Cineplex theatre page. Listings can change between scheduled refreshes.
+To refresh just this feed, run `.venv/bin/python scrape_paradise.py --cineplex-only`.
+
 ### Scheduling and failures
 
 The scheduled GitHub workflow runs on Mondays and Thursdays at 6:17 a.m.
@@ -142,7 +159,8 @@ directory and `venv` environment as the deployment workflow. For AWS, these
 secrets must point to the instance serving the API. Use one schedule per
 installation. The GitHub Actions **Scrape Theatres** workflow can also be
 run manually. Deployments run the scraper only if a calendar file is missing or
-empty, then check both the local and public cinema and music feeds.
+empty, then check all three local and public feeds. When the only missing
+file is `all_cineplex.json`, deployment runs the Cineplex-only refresh.
 
 The scraper identifies itself as `TorontoCalendar`, checks robots.txt, spaces
 requests to the same host at least four seconds apart, and respects longer
@@ -154,7 +172,7 @@ A partial run keeps valid prior listings for missing days at affected venues,
 reports the affected sources, and exits with status 1. Each file is replaced
 atomically only when it has fresh listings. A run with no fresh data for a
 file leaves the entire existing file in place. Check the workflow summary
-for warnings and the dates in `GET /calendar` for freshness.
+for warnings and the dates in each calendar feed for freshness.
 
 Optional Matrix alerts use `MATRIX_HOMESERVER_URL`, `MATRIX_ROOM_ID`, and
 `MATRIX_ACCESS_TOKEN` from the environment or the server's `.env` file.

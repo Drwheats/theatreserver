@@ -55,6 +55,7 @@ export function registerCalendars(app, directory, venues) {
   for (const [kind, url, file] of [
     ['cinema', '/calendar', 'all_movies.json'],
     ['music', '/calendar/music', 'all_music.json'],
+    ['cineplex', '/calendar/cineplex', 'all_cineplex.json'],
   ]) {
     app.get(url, calendarFile(join(directory, file), Object.keys(venues[kind])));
   }

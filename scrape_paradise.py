@@ -1,5 +1,6 @@
 """Update the Toronto cinema and music calendars served by this project."""
 
+import argparse
 import fcntl
 import html
 import json
@@ -21,6 +22,7 @@ ROOT = Path(__file__).resolve().parent
 TORONTO = ZoneInfo("America/Toronto")
 OUTPUT_MOVIES_FILE = "all_movies.json"
 OUTPUT_MUSIC_FILE = "all_music.json"
+OUTPUT_CINEPLEX_FILE = "all_cineplex.json"
 BLACKLIST_TITLES = {
     "film reference library public hours",
     "closed for private rental",
@@ -183,6 +185,8 @@ def build_output_entries(raw_data, default_event_type="cinema", apply_blacklist=
                             source=source, event_type=default_event_type)
             if venue:
                 entry["venue"] = venue
+            if default_event_type == "cineplex" and row.get("format"):
+                entry["format"] = normalize_text(row["format"])
             if key not in entries or entry["runtime"] > entries[key]["runtime"]:
                 entries[key] = entry
     return [entries[key] for key in sorted(entries)]
@@ -350,6 +354,48 @@ def scrape_fox(client, today):
             break
 
 
+def scrape_cineplex(client, today, *, theatre, front_row, cineplex):
+    """Use one public weekly page per theatre and link to Cineplex for tickets."""
+    url = f"https://www.frontrowcentre.com/cinema/ontario/toronto/{front_row}/"
+    soup = BeautifulSoup(client.fetch(url), "html.parser")
+    if text(soup.select_one("h1")) != theatre:
+        raise ValueError(f"Unexpected Front Row Centre theatre for {theatre}")
+
+    # The showtime rows omit the year. Match them to the dated filter links,
+    # including weeks spanning New Year's Day, without executing JavaScript.
+    dates = {}
+    for anchor in soup.select('a[href*="dateFilterChanged"]'):
+        match = re.search(r"\b\d{1,2}/\d{1,2}/\d{4}\b", anchor["href"])
+        if match:
+            day = datetime.strptime(match[0], "%m/%d/%Y").date()
+            dates[day.strftime("%a, %b ") + str(day.day)] = day
+
+    for movie in soup.select(".movie-info-box"):
+        title = text(movie.select_one(".media-heading"))
+        runtime = extract_runtime_minutes(text(movie.select_one(".media-body p")))
+        slots = {}
+        presentation = ""
+        day = None
+        for field in movie.select("h3, .ticket-date, .buttonticket"):
+            if field.name == "h3":
+                presentation = re.split(r"\bShowtimes?\b", text(field), flags=re.I)[0].strip()
+                day = None
+            elif "ticket-date" in field["class"]:
+                label = re.sub(r"\b0(\d)$", r"\1", text(field).rstrip(":"))
+                day = dates.get(label)
+            elif day and day >= today:
+                start = clean_time(text(field))
+                if start:
+                    slots.setdefault((day, start), set()).add(presentation)
+        for (day, start), formats in slots.items():
+            # D-BOX seats are also listed under the underlying auditorium format.
+            for variant in list(formats):
+                if variant.startswith("D-BOX / "):
+                    formats.discard(variant.removeprefix("D-BOX / "))
+            link = f"https://www.cineplex.com/theatre/{cineplex}?date={day}"
+            yield listing(title, day, start, link, runtime, format=" or ".join(sorted(formats)))
+
+
 def scrape_local_music(client, today):
     url = "https://thegreathall.ca/calendar/"
     soup = BeautifulSoup(client.fetch(url), "html.parser")
@@ -490,7 +536,10 @@ def registered_sources(kind):
     sources = {}
     for name, spec in VENUES[kind].items():
         fn = spec.get("scraper")
-        if kind == "music" and spec.get("eventsToronto"):
+        if kind == "cineplex" and spec.get("frontRow"):
+            sources[name] = partial(scrape_cineplex, theatre=name, front_row=spec["frontRow"],
+                                    cineplex=spec.get("cineplex", spec["frontRow"]))
+        elif kind == "music" and spec.get("eventsToronto"):
             sources[name] = partial(scrape_events_toronto, slug=spec["eventsToronto"])
         elif fn and fn.startswith("scrape_") and callable(globals().get(fn)):
             sources[name] = globals()[fn]
@@ -503,6 +552,7 @@ def registered_sources(kind):
 
 MOVIE_SCRAPER_SOURCES = registered_sources("cinema")
 MUSIC_SCRAPER_SOURCES = registered_sources("music")
+CINEPLEX_SCRAPER_SOURCES = registered_sources("cineplex")
 
 
 def update_group(path, sources, kind, client, today, tracker, warnings):
@@ -554,7 +604,7 @@ def update_group(path, sources, kind, client, today, tracker, warnings):
     return len(results)
 
 
-def main(directory=ROOT):
+def main(directory=ROOT, *, cineplex_only=False):
     started = datetime.now(TORONTO)
     warnings = []
     with (directory / ".calendar.lock").open("a") as lock:
@@ -562,28 +612,36 @@ def main(directory=ROOT):
         client = CalendarHTTP(directory)
         with client.session:
             today = started.date()
-            tracker = read_tracker(client, today)
-            warnings.extend(tracker[1])
-            movie_count = update_group(directory / OUTPUT_MOVIES_FILE, MOVIE_SCRAPER_SOURCES,
-                                       "cinema", client, today, tracker, warnings)
-            music_count = update_group(directory / OUTPUT_MUSIC_FILE, MUSIC_SCRAPER_SOURCES,
-                                       "music", client, today, tracker, warnings)
+            movie_count = music_count = 0
+            if not cineplex_only:
+                tracker = read_tracker(client, today)
+                warnings.extend(tracker[1])
+                movie_count = update_group(directory / OUTPUT_MOVIES_FILE, MOVIE_SCRAPER_SOURCES,
+                                           "cinema", client, today, tracker, warnings)
+                music_count = update_group(directory / OUTPUT_MUSIC_FILE, MUSIC_SCRAPER_SOURCES,
+                                           "music", client, today, tracker, warnings)
+            cineplex_count = update_group(directory / OUTPUT_CINEPLEX_FILE, CINEPLEX_SCRAPER_SOURCES,
+                                         "cineplex", client, today, ({}, []), warnings)
     finished = datetime.now(TORONTO)
-    return dict(movie_count=movie_count, music_count=music_count, warnings=warnings,
+    return dict(movie_count=movie_count, music_count=music_count, cineplex_count=cineplex_count, warnings=warnings,
                 started_at=started, finished_at=finished, elapsed_seconds=(finished - started).total_seconds())
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cineplex-only", action="store_true", help="Refresh only the Cineplex calendar")
+    args = parser.parse_args()
     load_dotenv(ROOT / ".env")
     try:
-        result = main()
+        result = main(cineplex_only=args.cineplex_only)
     except Exception as exc:
         send_matrix_alert(f"Theatre scrape failed: {type(exc).__name__}: {exc}")
         raise
     issues = result["warnings"]
     status = "partial" if issues else "succeeded"
+    counts = "" if args.cineplex_only else f"Movies: {result['movie_count']} · Music: {result['music_count']} · "
     summary = (f"Theatre scrape {status} at {result['finished_at']:%Y-%m-%d %H:%M %Z}\n"
-               f"Movies: {result['movie_count']} · Music: {result['music_count']} · "
+               f"{counts}Cineplex: {result['cineplex_count']} · "
                f"Duration: {result['elapsed_seconds']:.1f}s")
     message = "\n".join([summary, *issues])
     print(message)

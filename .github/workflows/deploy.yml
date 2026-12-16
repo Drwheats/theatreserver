@@ -49,11 +49,15 @@ jobs:
             # Bootstrap missing feeds. The scheduled workflow refreshes existing files.
             if [ ! -s all_movies.json ] || [ ! -s all_music.json ]; then
               ./venv/bin/python scrape_paradise.py
+            elif [ ! -s all_cineplex.json ]; then
+              ./venv/bin/python scrape_paradise.py --cineplex-only
             fi
             curl -fsS --max-time 10 http://127.0.0.1:3000/calendar -o /dev/null
             curl -fsS --max-time 10 http://127.0.0.1:3000/calendar/music -o /dev/null
+            curl -fsS --max-time 10 http://127.0.0.1:3000/calendar/cineplex -o /dev/null
 
       - name: Verify the public calendars
         run: |
           curl -fsS --retry 3 --retry-delay 5 --max-time 20 https://api.ben.place/calendar -o /dev/null
           curl -fsS --retry 3 --retry-delay 5 --max-time 20 https://api.ben.place/calendar/music -o /dev/null
+          curl -fsS --retry 3 --retry-delay 5 --max-time 20 https://api.ben.place/calendar/cineplex -o /dev/null

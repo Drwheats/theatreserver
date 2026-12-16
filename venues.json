@@ -14,5 +14,17 @@
     "Danforth Music Hall": { "eventsToronto": "the-danforth-music-hall" },
     "Meridian Hall": { "eventsToronto": "meridian-hall" },
     "Roy Thomson Hall": { "eventsToronto": "roy-thomson-hall" }
+  },
+  "cineplex": {
+    "Cineplex Cinemas Varsity and VIP": {
+      "frontRow": "cineplex-cinemas-varsity-and-vip"
+    },
+    "Cineplex Cinemas Yonge-Dundas and VIP": {
+      "frontRow": "cineplex-cinemas-yonge-dundas-and-vip",
+      "cineplex": "cineplex-cinemas-yongedundas-and-vip"
+    },
+    "Scotiabank Theatre Toronto": {
+      "frontRow": "scotiabank-theatre-toronto"
+    }
   }
 }

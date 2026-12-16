@@ -36,7 +36,15 @@ test('calendar includes quiet venues, compresses and invalidates on file replace
   const events = [{ source: 'New Cinema', title: 'Film' }];
   fs.writeFileSync(file, JSON.stringify(events));
   fs.writeFileSync(path.join(directory, 'all_music.json'), '[]');
+  const show = { title: 'Film', source: 'Scotiabank Theatre Toronto', event_type: 'cineplex', format: 'IMAX' };
+  fs.writeFileSync(path.join(directory, 'all_cineplex.json'), JSON.stringify([show]));
   const get = await serve(t, directory);
+  const cineplex = await (await get('/calendar/cineplex?include=sources')).json();
+  assert.deepEqual(cineplex.events, [show]);
+  assert.deepEqual(cineplex.sources, [
+    'Cineplex Cinemas Varsity and VIP', 'Cineplex Cinemas Yonge-Dundas and VIP', 'Scotiabank Theatre Toronto',
+  ]);
+  assert.deepEqual(await (await get('/calendar/cineplex')).json(), [show]);
   const route = '/calendar?include=sources';
   const response = await get(route, { headers: { Origin: site, 'Accept-Encoding': 'gzip' } });
   assert.equal(response.headers.get('content-encoding'), 'gzip');
