@@ -124,13 +124,14 @@ The same data can fill missing days if another supported cinema fails.
 
 ### Scheduling and failures
 
-The scheduled GitHub workflow runs every six hours over SSH, using the same
+The scheduled GitHub workflow runs on Mondays and Thursdays at 6:17 a.m.
+Toronto time, including daylight saving time. It connects over SSH using the same
 `OCI_HOST` and `OCI_SSH_KEY` secrets, `deploy` user, `/var/www/theatreserver`
 directory and `venv` environment as the deployment workflow. For AWS, these
 secrets must point to the instance serving the API. Use one schedule per
 installation. The GitHub Actions **Scrape Theatres** workflow can also be
-run manually. Deployments refresh missing calendar files and listings older than
-six hours, then check both the local and public cinema and music feeds.
+run manually. Deployments run the scraper only if a calendar file is missing or
+empty, then check both the local and public cinema and music feeds.
 
 The scraper identifies itself as `TorontoCalendar`, checks robots.txt, spaces
 requests to the same host at least four seconds apart, and respects longer

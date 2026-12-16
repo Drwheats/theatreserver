@@ -46,7 +46,8 @@ jobs:
             fi
             curl -fsS --retry 5 --retry-connrefused --retry-delay 2 --max-time 10 http://127.0.0.1:3000/
             curl -fsS --max-time 10 http://127.0.0.1:3000/blog -o /dev/null
-            if [ ! -s all_movies.json ] || [ ! -s all_music.json ] || [ -n "$(find all_movies.json all_music.json -mmin +360 -print)" ]; then
+            # Bootstrap missing feeds. The scheduled workflow refreshes existing files.
+            if [ ! -s all_movies.json ] || [ ! -s all_music.json ]; then
               ./venv/bin/python scrape_paradise.py
             fi
             curl -fsS --max-time 10 http://127.0.0.1:3000/calendar -o /dev/null

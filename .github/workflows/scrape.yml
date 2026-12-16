@@ -3,7 +3,8 @@ name: Scrape Theatres
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "17 6 * * 1,4"
+      timezone: "America/Toronto"
 
 jobs:
   scrape:
