@@ -48,7 +48,9 @@ test('calendar includes quiet venues, compresses and invalidates on file replace
   assert.ok(data.sources.includes('Innis College'));
   assert.deepEqual(await (await get('/calendar')).json(), events);
   const music = await (await get('/calendar/music?include=sources')).json();
-  assert.ok(music.sources.includes('The Great Hall'));
+  for (const venue of ["The Great Hall", "Lee's Palace", "Danforth Music Hall", "Meridian Hall", "Roy Thomson Hall"]) {
+    assert.ok(music.sources.includes(venue), venue);
+  }
   const headers = { 'If-None-Match': response.headers.get('etag'), 'Cache-Control': 'max-age=0' };
   assert.equal((await get(route, { headers })).status, 304);
   fs.writeFileSync(file + '.next', '[]');

@@ -6,6 +6,7 @@ import json
 import os
 import re
 from datetime import date, datetime, timedelta, timezone
+from functools import partial
 from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlsplit
 from uuid import uuid4
@@ -176,7 +177,7 @@ def build_output_entries(raw_data, default_event_type="cinema", apply_blacklist=
             time = clean_time(value)
             if not time:
                 continue
-            venue = normalize_text(row.get("venue"))
+            venue = normalize_text(row.get("venue")) or (source if default_event_type == "music" else "")
             key = (day, time, source, title.casefold(), venue)
             entry = listing(title, day, time, link, extract_runtime_minutes(row.get("runtime")),
                             source=source, event_type=default_event_type)
@@ -364,7 +365,33 @@ def scrape_local_music(client, today):
                       urljoin(url, anchor["href"]) if anchor else url, venue=text(card.select_one(".tgh-e-venue")))
 
 
-def tracker_screenings(page):
+def scrape_lees_palace(client, today):
+    url = "https://www.leespalace.com/events"
+    soup = BeautifulSoup(client.fetch(url), "html.parser")
+    shows = {}
+    for card in soup.select(".schedule-event"):
+        # Lee's and the upstairs Dance Cave share this calendar.
+        fields = [text(tag) for tag in card.select(".schedule-event-time")]
+        anchor = card.select_one('a[href^="/event/"]')
+        if "Lee's Palace" not in fields or not anchor:
+            continue
+        try:
+            day = datetime.strptime(fields[0], "%A, %B %d, %Y").date()
+        except ValueError:
+            continue
+        if day >= today:
+            shows[urljoin(url, anchor["href"])] = (day, text(card.select_one(".schedule-speaker-name")))
+
+    # Times are published on individual event pages. Bound the number of requests.
+    for link, (day, title) in sorted(shows.items(), key=lambda item: item[1][0])[:12]:
+        detail = BeautifulSoup(client.fetch(link), "html.parser")
+        cells = [text(cell) for cell in detail.select(".event-info-cell:not(.w-condition-invisible)")]
+        start = next((value for value in cells if TIME.fullmatch(value)), None)
+        if start and "Lee's Palace" in cells:
+            yield listing(title, day, start, link)
+
+
+def next_page_data(page):
     """Decode the public calendar's embedded JSON without executing site scripts."""
     chunks = []
     decoder = json.JSONDecoder()
@@ -375,11 +402,52 @@ def tracker_screenings(page):
             chunk, _ = decoder.raw_decode(body.split(marker, 1)[1].lstrip())
             if len(chunk) >= 2 and chunk[0] == 1 and isinstance(chunk[1], str):
                 chunks.append(chunk[1])
-    payload = "".join(chunks)
+    return "".join(chunks)
+
+
+def tracker_screenings(page):
+    payload = next_page_data(page)
     match = re.search(r'"screenings"\s*:\s*(?=\[)', payload)
     if not match:
         raise ValueError("Missing Toronto Film Tracker calendar data")
-    return decoder.raw_decode(payload, match.end())[0]
+    return json.JSONDecoder().raw_decode(payload, match.end())[0]
+
+
+def scrape_events_toronto(client, today, *, slug):
+    base = "https://eventstoronto.ca/venues/" + slug
+    seen = set()
+    # Bound pagination even if the site reports an endless next page.
+    for page in range(1, 7):
+        url = base if page == 1 else f"{base}?page={page}"
+        payload = next_page_data(client.fetch(url))
+        marker = re.search(r'\{\s*"slug"\s*:\s*"' + re.escape(slug) + r'"\s*,\s*"items"\s*:', payload)
+        if not marker:
+            raise ValueError(f"Missing EventsToronto schedule for {slug}")
+        schedule, _ = json.JSONDecoder().raw_decode(payload, marker.start())
+        pagination = schedule["pagination"]
+        if pagination["page"] != page:
+            raise ValueError(f"Unexpected EventsToronto page for {slug}")
+        for item in schedule["items"]:
+            event = item["event"]
+            if ((event.get("venue") or {}).get("slug") != slug or event["status"] != "SCHEDULED"
+                    or event["primaryType"] != "LIVE_MUSIC" or item.get("allDay")
+                    or item.get("hoursVary") or item.get("isLapsed")):
+                continue
+            link = "https://eventstoronto.ca/event/" + event["slug"]
+            if event.get("occurrenceCount", 1) > 1:
+                link += "?occurrence=" + item["id"]
+            # The directory often assigns a default three-hour duration.
+            row = timed_listing(event["title"], item["startAt"], None, link)
+            if not row or row["date"] < today.isoformat():
+                continue
+            # These single-stage halls can list the same performance under
+            # different titles from the presenter and the venue.
+            key = (row["date"], row["showtime"])
+            if key not in seen:
+                seen.add(key)
+                yield row
+        if not pagination["hasNextPage"]:
+            break
 
 
 def read_tracker(client, today):
@@ -422,7 +490,9 @@ def registered_sources(kind):
     sources = {}
     for name, spec in VENUES[kind].items():
         fn = spec.get("scraper")
-        if fn and fn.startswith("scrape_") and callable(globals().get(fn)):
+        if kind == "music" and spec.get("eventsToronto"):
+            sources[name] = partial(scrape_events_toronto, slug=spec["eventsToronto"])
+        elif fn and fn.startswith("scrape_") and callable(globals().get(fn)):
             sources[name] = globals()[fn]
         elif not fn and spec.get("tracker"):
             sources[name] = None

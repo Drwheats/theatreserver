@@ -7,9 +7,11 @@ produces the two calendar files. Use `.env.example` to configure local overrides
 
 ## Venue discovery and caching
 
-Edit `venues.json` to register a cinema or music venue. Each entry names a
-Python scraper function, a Toronto Film Tracker identifier, or both. Set
-`allowEmpty` only for venues that sometimes publish no dates. Run the scraper
+Edit `venues.json` to register a cinema or music venue. Use `scraper` for a
+Python function, `tracker` for a Toronto Film Tracker identifier, or both. For
+a single-stage music venue on EventsToronto, set `eventsToronto` to the venue
+URL slug. Set `allowEmpty` only for venues that sometimes publish no dates.
+Run the scraper
 and restart the API after changing the registry. The frontend reads the names
 automatically, including venues awaiting their next listing.
 
@@ -115,9 +117,18 @@ unknown times and exact midnight. Missing runtimes use zero minutes.
 | Imagine Cinemas : Carlton | Up to seven days of published showtimes |
 | Innis College | Free Friday Films and film events on the college calendar |
 | Fox Theatre | Up to five pages of the public date view, through 14 days ahead |
-| The Great Hall | Separate music file with `event_type` set to `music` and a `venue` field |
+| The Great Hall | Public calendar, including room names |
+| [Lee's Palace](https://www.leespalace.com/events) | Next 12 main-room listings with times from individual event pages. Excludes Dance Cave |
+| [Danforth Music Hall](https://eventstoronto.ca/venues/the-danforth-music-hall), [Meridian Hall](https://eventstoronto.ca/venues/meridian-hall) and [Roy Thomson Hall](https://eventstoronto.ca/venues/roy-thomson-hall) | Up to six EventsToronto pages per hall, filtered to scheduled live music with a published time |
 
-The shared calendar supplies public listings for two venues whose ticketing
+All five music venues use `GET /calendar/music`. The `source` matches the venue
+registry and `venue` identifies the room where available. EventsToronto coverage
+depends on its category labels and may differ from the venue calendar. For
+these three halls, duplicate listings at the same local start time count once.
+Links open the matching event or performance. Durations are left unknown when
+the directory provides estimates.
+
+Toronto Film Tracker supplies public listings for two venues whose ticketing
 sites returned challenges. Its coverage can differ from the venues' own
 calendars. When no event URL is supplied, the link opens the venue's calendar.
 The same data can fill missing days if another supported cinema fails.

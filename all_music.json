@@ -1,5 +1,115 @@
 [
   {
+    "title": "Messiah",
+    "date": "2026-12-15",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/messiah?occurrence=cmumz8hlz027wvejpm2m1ucrl",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Messiah",
+    "date": "2026-12-16",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/messiah?occurrence=cmumz8hnm027yvejp0kwiqh1h",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Classic Albums Live: The Beatles",
+    "date": "2026-12-17",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/classic-albums-live-the-beatles",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Elmer Iseler Singers with Lydia Adams, conductor and Shawn Grenke, organist",
+    "date": "2026-12-18",
+    "showtime": 1200,
+    "link": "https://eventstoronto.ca/event/elmer-iseler-singers-with-lydia-adams-conductor-and-shawn-grenke-organ",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Messiah",
+    "date": "2026-12-18",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/messiah?occurrence=cmumz8hp80280vejp19w13qit",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Kip Moore: Reason To Believe Acoustic Tour 2026",
+    "date": "2026-12-18",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/kip-moore-reason-to-believe-acoustic-tour-2026",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Tailgate",
+    "date": "2026-12-18",
+    "showtime": 2000,
+    "link": "https://www.leespalace.com/event/tailgate-dec",
+    "runtime": 0,
+    "source": "Lee's Palace",
+    "event_type": "music",
+    "venue": "Lee's Palace"
+  },
+  {
+    "title": "Messiah",
+    "date": "2026-12-19",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/messiah?occurrence=cmumz8hqu0282vejp2nkxk1bj",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Skydiggers",
+    "date": "2026-12-19",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/skydiggers",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Discmen - 90s Cover Band",
+    "date": "2026-12-19",
+    "showtime": 2000,
+    "link": "https://www.leespalace.com/event/discmen",
+    "runtime": 0,
+    "source": "Lee's Palace",
+    "event_type": "music",
+    "venue": "Lee's Palace"
+  },
+  {
+    "title": "Messiah",
+    "date": "2026-12-20",
+    "showtime": 1500,
+    "link": "https://eventstoronto.ca/event/messiah?occurrence=cmumz8hsc0284vejperk7bnna",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
     "title": "Jordan Hart",
     "date": "2026-12-20",
     "showtime": 1900,
@@ -8,6 +118,86 @@
     "source": "The Great Hall",
     "event_type": "music",
     "venue": "Longboat Hall"
+  },
+  {
+    "title": "Harry Potter and The Toronto Rave",
+    "date": "2026-12-26",
+    "showtime": 2100,
+    "link": "https://www.leespalace.com/event/harry-potter-and-the-toronto-rave",
+    "runtime": 0,
+    "source": "Lee's Palace",
+    "event_type": "music",
+    "venue": "Lee's Palace"
+  },
+  {
+    "title": "BRAVISSIMO! New Year's at the Opera",
+    "date": "2026-12-31",
+    "showtime": 1900,
+    "link": "https://eventstoronto.ca/event/bravissimo-new-years-at-the-opera",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Wing Night (The Band): New Year's Eve",
+    "date": "2026-12-31",
+    "showtime": 2200,
+    "link": "https://eventstoronto.ca/event/wing-night-the-band-new-years-eve",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Salute to Vienna New Year's Concert 2027",
+    "date": "2027-01-01",
+    "showtime": 1430,
+    "link": "https://eventstoronto.ca/event/salute-to-vienna-new-years-concert-2027",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Rhapsody in Blue",
+    "date": "2027-01-08",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/rhapsody-in-blue?occurrence=cmumz89eu0252vejpk1hilqy5",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Back on Bloor: Back in the House",
+    "date": "2027-01-08",
+    "showtime": 2200,
+    "link": "https://www.leespalace.com/event/back-on-bloor-back-in-the-house",
+    "runtime": 0,
+    "source": "Lee's Palace",
+    "event_type": "music",
+    "venue": "Lee's Palace"
+  },
+  {
+    "title": "Rhapsody in Blue",
+    "date": "2027-01-09",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/rhapsody-in-blue?occurrence=cmumz89ga0254vejpug8ms8a8",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Lucid Smog Disorder w/ Mirrage & The Young Scones",
+    "date": "2027-01-09",
+    "showtime": 2000,
+    "link": "https://www.leespalace.com/event/lucid-smog-disorder-w-mirrage-the-young-scones",
+    "runtime": 0,
+    "source": "Lee's Palace",
+    "event_type": "music",
+    "venue": "Lee's Palace"
   },
   {
     "title": "Alan Vuong",
@@ -30,6 +220,66 @@
     "venue": "Main Hall"
   },
   {
+    "title": "Saharan & Maajins w/ Shaio",
+    "date": "2027-01-14",
+    "showtime": 1900,
+    "link": "https://www.leespalace.com/event/saharan-maajins",
+    "runtime": 0,
+    "source": "Lee's Palace",
+    "event_type": "music",
+    "venue": "Lee's Palace"
+  },
+  {
+    "title": "Tchaikovsky’s Fourth",
+    "date": "2027-01-14",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/tchaikovskys-fourth?occurrence=cmumz89wt0258vejpe1m7x35d",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Glee Night",
+    "date": "2027-01-15",
+    "showtime": 2200,
+    "link": "https://www.leespalace.com/event/glee-night",
+    "runtime": 0,
+    "source": "Lee's Palace",
+    "event_type": "music",
+    "venue": "Lee's Palace"
+  },
+  {
+    "title": "Tchaikovsky’s Fourth",
+    "date": "2027-01-16",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/tchaikovskys-fourth?occurrence=cmumz89yg025avejpp7bod7rq",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "TRL",
+    "date": "2027-01-16",
+    "showtime": 2000,
+    "link": "https://www.leespalace.com/event/trl-lees",
+    "runtime": 0,
+    "source": "Lee's Palace",
+    "event_type": "music",
+    "venue": "Lee's Palace"
+  },
+  {
+    "title": "Tchaikovsky’s Fourth",
+    "date": "2027-01-17",
+    "showtime": 1500,
+    "link": "https://eventstoronto.ca/event/tchaikovskys-fourth?occurrence=cmumz89zy025cvejpxk4mewpq",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
     "title": "Jess Williamson Support Riley Downing",
     "date": "2027-01-18",
     "showtime": 1900,
@@ -40,6 +290,86 @@
     "venue": "Main Hall"
   },
   {
+    "title": "Rachmaninoff Piano Concerto No. 3",
+    "date": "2027-01-21",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/rachmaninoff-piano-concerto-no-3?occurrence=cmumz8aeu025gvejpjqqv660g",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Broadway Rave",
+    "date": "2027-01-22",
+    "showtime": 1900,
+    "link": "https://www.leespalace.com/event/broadway-rave",
+    "runtime": 0,
+    "source": "Lee's Palace",
+    "event_type": "music",
+    "venue": "Lee's Palace"
+  },
+  {
+    "title": "The Lord of the Rings: The Two Towers in Concert",
+    "date": "2027-01-22",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/the-lord-of-the-rings-the-two-towers-in-concert?occurrence=cmukpalym00akvefjyvwb93ye",
+    "runtime": 0,
+    "source": "Meridian Hall",
+    "event_type": "music",
+    "venue": "Meridian Hall"
+  },
+  {
+    "title": "KT Tunstall: 20th Anniversary \"Eye To the Telescope\" Tour",
+    "date": "2027-01-22",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/kt-tunstall-20th-anniversary-eye-to-the-telesope-tour",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "The Lord of the Rings: The Two Towers in Concert",
+    "date": "2027-01-23",
+    "showtime": 1300,
+    "link": "https://eventstoronto.ca/event/the-lord-of-the-rings-the-two-towers-in-concert?occurrence=cmumy52ru00jfvejpa0dicgax",
+    "runtime": 0,
+    "source": "Meridian Hall",
+    "event_type": "music",
+    "venue": "Meridian Hall"
+  },
+  {
+    "title": "The Lord of the Rings: The Two Towers in Concert",
+    "date": "2027-01-23",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/the-lord-of-the-rings-the-two-towers-in-concert?occurrence=cmumy52ti00jhvejpuef749mv",
+    "runtime": 0,
+    "source": "Meridian Hall",
+    "event_type": "music",
+    "venue": "Meridian Hall"
+  },
+  {
+    "title": "Rachmaninoff Piano Concerto No. 3",
+    "date": "2027-01-23",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/rachmaninoff-piano-concerto-no-3?occurrence=cmumz8aga025ivejpt3eesu8a",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Something Strange Sideshow Festival",
+    "date": "2027-01-23",
+    "showtime": 2000,
+    "link": "https://www.leespalace.com/event/something-strange-sideshow-festival-lees",
+    "runtime": 0,
+    "source": "Lee's Palace",
+    "event_type": "music",
+    "venue": "Lee's Palace"
+  },
+  {
     "title": "Bleach 9:3",
     "date": "2027-01-25",
     "showtime": 1900,
@@ -48,6 +378,26 @@
     "source": "The Great Hall",
     "event_type": "music",
     "venue": "Longboat Hall"
+  },
+  {
+    "title": "William Shakespeare’s Romeo + Juliet Film in Concert",
+    "date": "2027-01-26",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/william-shakespeares-romeo-juliet-film-in-concert",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "The Womack Sisters",
+    "date": "2027-01-26",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/the-womack-sisters-2",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
   },
   {
     "title": "KatzPascale",
@@ -80,6 +430,26 @@
     "venue": "Main Hall"
   },
   {
+    "title": "Star Wars: A New Hope in Concert",
+    "date": "2027-01-28",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/star-wars-a-new-hope-in-concert?occurrence=cmuomnz7h007dvedipfrkjh8h",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Star Wars: A New Hope in Concert",
+    "date": "2027-01-29",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/star-wars-a-new-hope-in-concert?occurrence=cmuomnz8z007fvediui7wzn30",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
     "title": "Tommy Youngsteen- The Very Best of Creedence Clearwater Revival",
     "date": "2027-01-29",
     "showtime": 1930,
@@ -88,6 +458,56 @@
     "source": "The Great Hall",
     "event_type": "music",
     "venue": "Main Hall"
+  },
+  {
+    "title": "The Musical Box: \"...and then there was...PHIL\"",
+    "date": "2027-01-29",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/the-musical-box-and-then-there-wasphil",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Star Wars: A New Hope in Concert",
+    "date": "2027-01-30",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/star-wars-a-new-hope-in-concert?occurrence=cmuomnzaj007hvedi4eqej6ja",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "The Musical Box: \"...and then there was...PHIL\"",
+    "date": "2027-01-30",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/the-musical-box-and-then-there-wasphil-2",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Can't Feel My Face - 2010's Dance Party",
+    "date": "2027-01-30",
+    "showtime": 2200,
+    "link": "https://www.leespalace.com/event/can-t-feel-my-face-2010-s-dance-party",
+    "runtime": 0,
+    "source": "Lee's Palace",
+    "event_type": "music",
+    "venue": "Lee's Palace"
+  },
+  {
+    "title": "Star Wars: A New Hope in Concert",
+    "date": "2027-01-31",
+    "showtime": 1400,
+    "link": "https://eventstoronto.ca/event/star-wars-a-new-hope-in-concert?occurrence=cmuomnzbz007jvedi663wsvwc",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
   },
   {
     "title": "Tara Clerkin Trio",
@@ -100,6 +520,96 @@
     "venue": "Longboat Hall"
   },
   {
+    "title": "La Roux - The Old Flames Tour",
+    "date": "2027-01-31",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/la-roux-the-old-flames-tour",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "French 79: Close to the Giants Tour",
+    "date": "2027-02-03",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/french-79-close-to-the-giants-tour",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Beethoven’s Eroica",
+    "date": "2027-02-04",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/beethovens-eroica?occurrence=cmumz8ax7025mvejp6xujxiep",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "40 Years Of Keyboard Fantasies: The Music Of Beverly Glenn-Copeland",
+    "date": "2027-02-05",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/40-years-of-keyboard-fantasies-the-music-of-beverly-glenn-copeland",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "HEATED DANCE PARTY: The Ultimate Rivalry Night",
+    "date": "2027-02-05",
+    "showtime": 2200,
+    "link": "https://www.leespalace.com/event/heated-rivalry-party",
+    "runtime": 0,
+    "source": "Lee's Palace",
+    "event_type": "music",
+    "venue": "Lee's Palace"
+  },
+  {
+    "title": "Beethoven’s Eroica",
+    "date": "2027-02-06",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/beethovens-eroica?occurrence=cmumz8ayn025ovejp1rfkdx7u",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Sounds of Lunar New Year",
+    "date": "2027-02-07",
+    "showtime": 1100,
+    "link": "https://eventstoronto.ca/event/sounds-of-lunar-new-year-2",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Sounds of Lunar New Year",
+    "date": "2027-02-07",
+    "showtime": 1330,
+    "link": "https://eventstoronto.ca/event/sounds-of-lunar-new-year?occurrence=cmumz8f90027avejpu8t3qbue",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Sounds of Lunar New Year",
+    "date": "2027-02-07",
+    "showtime": 1600,
+    "link": "https://eventstoronto.ca/event/sounds-of-lunar-new-year?occurrence=cmumz8fan027cvejpuy9gpw51",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
     "title": "Marian Hill",
     "date": "2027-02-08",
     "showtime": 1900,
@@ -108,6 +618,56 @@
     "source": "The Great Hall",
     "event_type": "music",
     "venue": "Main Hall"
+  },
+  {
+    "title": "NieR:Orchestra Concert 12026 [ YoRHa ]",
+    "date": "2027-02-11",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/nierorchestra-concert-12026-yorha?occurrence=cmveryh8103pfve175uf6tsy5",
+    "runtime": 0,
+    "source": "Meridian Hall",
+    "event_type": "music",
+    "venue": "Meridian Hall"
+  },
+  {
+    "title": "NieR:Orchestra Concert 12026 [ YoRHa ]",
+    "date": "2027-02-12",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/nierorchestra-concert-12026-yorha?occurrence=cmukpaj7q0085vefji86yhz2n",
+    "runtime": 0,
+    "source": "Meridian Hall",
+    "event_type": "music",
+    "venue": "Meridian Hall"
+  },
+  {
+    "title": "Year of the Goat: A Lunar New Year Celebration",
+    "date": "2027-02-13",
+    "showtime": 1900,
+    "link": "https://eventstoronto.ca/event/year-of-the-goat-a-lunar-new-year-celebration",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "The Twilight Saga: New Moon in Concert",
+    "date": "2027-02-13",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/the-twilight-saga-new-moon-in-concert",
+    "runtime": 0,
+    "source": "Meridian Hall",
+    "event_type": "music",
+    "venue": "Meridian Hall"
+  },
+  {
+    "title": "Martik Live in Toronto",
+    "date": "2027-02-14",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/martik-live-in-toronto",
+    "runtime": 0,
+    "source": "Meridian Hall",
+    "event_type": "music",
+    "venue": "Meridian Hall"
   },
   {
     "title": "Jonah Yano",
@@ -120,6 +680,306 @@
     "venue": "Longboat Hall"
   },
   {
+    "title": "A Conversation with Larry David - with Special Guest Moderator Cazzie David",
+    "date": "2027-02-16",
+    "showtime": 1900,
+    "link": "https://eventstoronto.ca/event/a-conversation-with-larry-david-with-special-guest-moderator-cazzie-da?occurrence=cmwnushhq05f7ve8mhz4i0kzi",
+    "runtime": 0,
+    "source": "Meridian Hall",
+    "event_type": "music",
+    "venue": "Meridian Hall"
+  },
+  {
+    "title": "A Conversation with Larry David - with Special Guest Moderator Cazzie David",
+    "date": "2027-02-17",
+    "showtime": 1900,
+    "link": "https://eventstoronto.ca/event/a-conversation-with-larry-david-with-special-guest-moderator-cazzie-da?occurrence=cmwl7abx4012bveg23td5w2dz",
+    "runtime": 0,
+    "source": "Meridian Hall",
+    "event_type": "music",
+    "venue": "Meridian Hall"
+  },
+  {
+    "title": "Ray Chen Returns",
+    "date": "2027-02-18",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/ray-chen-returns?occurrence=cmumz8bf0025svejpagajl7b5",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Warner Bros. Discovery presents Bugs Bunny at the Symphony",
+    "date": "2027-02-19",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/warner-bros-discovery-presents-bugs-bunny-at-the-symphony",
+    "runtime": 0,
+    "source": "Meridian Hall",
+    "event_type": "music",
+    "venue": "Meridian Hall"
+  },
+  {
+    "title": "Ray Chen Returns",
+    "date": "2027-02-19",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/ray-chen-returns?occurrence=cmumz8bgn025uvejpn6htgda6",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Ray Chen Returns",
+    "date": "2027-02-20",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/ray-chen-returns?occurrence=cmumz8bib025wvejpzwhr4cq6",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "John Pizzarelli and Catherine Russell: Ella, Joe, and Oscar",
+    "date": "2027-02-20",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/john-pizzarelli-and-catherine-russell-ella-joe-and-oscar",
+    "runtime": 0,
+    "source": "Meridian Hall",
+    "event_type": "music",
+    "venue": "Meridian Hall"
+  },
+  {
+    "title": "Mya",
+    "date": "2027-02-21",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/mya",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Exultate Chamber Singers with Mark Ramsay, conductor and Stephen Boda, organist",
+    "date": "2027-02-22",
+    "showtime": 1200,
+    "link": "https://eventstoronto.ca/event/exultate-chamber-singers-with-mark-ramsay-conductor-and-stephen-boda-o",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "The Greatest Love of All: A Whitney Houston Tribute",
+    "date": "2027-02-24",
+    "showtime": 1400,
+    "link": "https://eventstoronto.ca/event/the-greatest-love-of-all-a-whitney-houston-tribute?occurrence=cmumz8e7i026wvejpr35z30ps",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "The Greatest Love of All: A Whitney Houston Tribute",
+    "date": "2027-02-24",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/the-greatest-love-of-all-a-whitney-houston-tribute?occurrence=cmumz8e8y026yvejpmo2rf9i5",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "The Greatest Love of All: A Whitney Houston Tribute",
+    "date": "2027-02-25",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/the-greatest-love-of-all-a-whitney-houston-tribute?occurrence=cmumz8eae0270vejpu7efxt81",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Godspeed You! Black Emperor",
+    "date": "2027-02-26",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/godspeed-you-black-emperor",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Disney and Pixar's Ratatouille in Concert",
+    "date": "2027-02-27",
+    "showtime": 1900,
+    "link": "https://eventstoronto.ca/event/disney-and-pixars-ratatouille-in-concert",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Godspeed You! Black Emperor",
+    "date": "2027-02-27",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/godspeed-you-black-emperor-2",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Richard Clayderman: Eternal Love",
+    "date": "2027-02-27",
+    "showtime": 2030,
+    "link": "https://eventstoronto.ca/event/richard-clayderman-eternal-love",
+    "runtime": 0,
+    "source": "Meridian Hall",
+    "event_type": "music",
+    "venue": "Meridian Hall"
+  },
+  {
+    "title": "Vacations - Pursuit Of Anything Tour",
+    "date": "2027-03-02",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/vacations-pursuit-of-anything-tour",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Northlane: THE ANEMOIA TOUR",
+    "date": "2027-03-03",
+    "showtime": 1900,
+    "link": "https://eventstoronto.ca/event/northlane-the-anemoia-tour",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Sonic Live In Concert",
+    "date": "2027-03-03",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/sonic-live-in-concert",
+    "runtime": 0,
+    "source": "Meridian Hall",
+    "event_type": "music",
+    "venue": "Meridian Hall"
+  },
+  {
+    "title": "Scheherazade",
+    "date": "2027-03-04",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/scheherazade?occurrence=cmumz8byq0260vejpafuuuyvu",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Two Lanes",
+    "date": "2027-03-05",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/two-lanes",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Scheherazade",
+    "date": "2027-03-06",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/scheherazade?occurrence=cmumz8c0c0262vejpwsk38qv1",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Scheherazade",
+    "date": "2027-03-07",
+    "showtime": 1500,
+    "link": "https://eventstoronto.ca/event/scheherazade?occurrence=cmumz8c1z0264vejpcb498ii0",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Dinosaur Jr. - Spring Tour 2027",
+    "date": "2027-03-07",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/dinosaur-jr-spring-tour-2027",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Symphonic Cinema",
+    "date": "2027-03-11",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/symphonic-cinema?occurrence=cmumz8cig0268vejpunxibj5o",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Symphonic Cinema",
+    "date": "2027-03-12",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/symphonic-cinema?occurrence=cmumz8ck1026avejpqe36cf9k",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Lennon Stella",
+    "date": "2027-03-12",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/lennon-stella",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "My Hero Academia in Concert",
+    "date": "2027-03-13",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/my-hero-academia-in-concert",
+    "runtime": 0,
+    "source": "Meridian Hall",
+    "event_type": "music",
+    "venue": "Meridian Hall"
+  },
+  {
+    "title": "Symphonic Cinema",
+    "date": "2027-03-13",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/symphonic-cinema?occurrence=cmumz8clw026cvejp5iddmbiw",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Boy Throb's Real Tour",
+    "date": "2027-03-13",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/boy-throbs-real-tour",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
     "title": "KOO KOO",
     "date": "2027-03-14",
     "showtime": 1200,
@@ -128,6 +988,16 @@
     "source": "The Great Hall",
     "event_type": "music",
     "venue": "Longboat Hall"
+  },
+  {
+    "title": "From Ashes to New - Reflections Tour 2027",
+    "date": "2027-03-14",
+    "showtime": 1830,
+    "link": "https://eventstoronto.ca/event/from-ashes-to-new-reflections-tour-2027",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
   },
   {
     "title": "Thao",
@@ -150,6 +1020,26 @@
     "venue": "Main Hall"
   },
   {
+    "title": "Wasia Project - Nocturne Live 2027",
+    "date": "2027-03-16",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/wasia-project-nocturne-live-2027",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Pink Martini",
+    "date": "2027-03-16",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/pink-martini",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
     "title": "Alex Cameron",
     "date": "2027-03-17",
     "showtime": 2000,
@@ -160,6 +1050,136 @@
     "venue": "Main Hall"
   },
   {
+    "title": "Tiffany Day - Halo World Tour",
+    "date": "2027-03-18",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/tiffany-day-halo-world-tour",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Harry Potter and the Chamber of Secrets™ in Concert",
+    "date": "2027-03-19",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/harry-potter-and-the-chamber-of-secrets-in-concert?occurrence=cmx7y35mb003vveulu6hx53n6",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Tiffany Day - Halo World Tour",
+    "date": "2027-03-19",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/tiffany-day-halo-world-tour-2",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Harry Potter and the Chamber of Secrets™ in Concert",
+    "date": "2027-03-20",
+    "showtime": 1400,
+    "link": "https://eventstoronto.ca/event/harry-potter-and-the-chamber-of-secrets-in-concert?occurrence=cmx7y35me003xveulixjmt5a0",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Harry Potter and the Chamber of Secrets™ in Concert",
+    "date": "2027-03-20",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/harry-potter-and-the-chamber-of-secrets-in-concert?occurrence=cmx7y35mi003zveulylbv31v6",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Blondshell - Scaring Strangers Tour",
+    "date": "2027-03-20",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/blondshell-scaring-strangers-tour",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Haken: In A Fever Dream Tour",
+    "date": "2027-03-21",
+    "showtime": 1900,
+    "link": "https://eventstoronto.ca/event/haken-in-a-fever-dream-tour",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Luke Chiang",
+    "date": "2027-03-22",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/luke-chiang",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Castlevania 40th Anniversary: An Orchestral Concert",
+    "date": "2027-03-22",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/castlevania-40th-anniversary-an-orchestral-concert",
+    "runtime": 0,
+    "source": "Meridian Hall",
+    "event_type": "music",
+    "venue": "Meridian Hall"
+  },
+  {
+    "title": "Boundaries",
+    "date": "2027-03-23",
+    "showtime": 1900,
+    "link": "https://eventstoronto.ca/event/boundaries-2",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Beethoven Symphonies Nos. 1 & 2",
+    "date": "2027-03-25",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/beethoven-symphonies-nos-1-2?occurrence=cmumz8d2u026gvejplij0u1fw",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Power Trip",
+    "date": "2027-03-26",
+    "showtime": 1900,
+    "link": "https://eventstoronto.ca/event/power-trip",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Beethoven Symphonies Nos. 1 & 2",
+    "date": "2027-03-27",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/beethoven-symphonies-nos-1-2?occurrence=cmumz8d4e026ivejpltjc9rdj",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
     "title": "Ninth Key",
     "date": "2027-03-30",
     "showtime": 1900,
@@ -168,6 +1188,196 @@
     "source": "The Great Hall",
     "event_type": "music",
     "venue": "Longboat Hall"
+  },
+  {
+    "title": "Lambrini Girls: No Refunds Tour",
+    "date": "2027-03-30",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/lambrini-girls",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Sci-Fi Throwdown",
+    "date": "2027-03-31",
+    "showtime": 1400,
+    "link": "https://eventstoronto.ca/event/sci-fi-throwdown?occurrence=cmuomnr1c004dvedi5s4afucx",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Sci-Fi Throwdown",
+    "date": "2027-03-31",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/sci-fi-throwdown?occurrence=cmuomnr2v004fvedi7tgow9mb",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Sci-Fi Throwdown",
+    "date": "2027-04-01",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/sci-fi-throwdown?occurrence=cmuomnr4c004hvedimsq2r8ci",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Kid Francescoli: A Kind Wave Tour",
+    "date": "2027-04-01",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/kid-francescoli-a-kind-wave-tour",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Destroy Boys Presents Foie Gras",
+    "date": "2027-04-02",
+    "showtime": 1900,
+    "link": "https://eventstoronto.ca/event/destroy-boys-presents-foie-gras",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Sci-Fi Throwdown",
+    "date": "2027-04-02",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/sci-fi-throwdown?occurrence=cmuomnr5u004jvedikcqpiswh",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Flatland Cavalry",
+    "date": "2027-04-03",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/flatland-cavalry",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Dan Brown’s Wild Symphony",
+    "date": "2027-04-04",
+    "showtime": 1330,
+    "link": "https://eventstoronto.ca/event/dan-browns-wild-symphony?occurrence=cmuomntbm005bvedipdlhecyo",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Dan Brown’s Wild Symphony",
+    "date": "2027-04-04",
+    "showtime": 1600,
+    "link": "https://eventstoronto.ca/event/dan-browns-wild-symphony?occurrence=cmuomntd3005dvediky7ktrf2",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "VNV Nation - An Evening With",
+    "date": "2027-04-04",
+    "showtime": 1830,
+    "link": "https://eventstoronto.ca/event/vnv-nation-an-evening-with?occurrence=cmveruh2400lbve17otxluxj3",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "VNV Nation - An Evening With",
+    "date": "2027-04-04",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/vnv-nation-an-evening-with?occurrence=cmx47jk1c009gvej5m6o9t88p",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Lukas Graham",
+    "date": "2027-04-06",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/lukas-graham",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Hyukoh [33] Tour",
+    "date": "2027-04-07",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/hyukoh-33-tour",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Beethoven’s Violin",
+    "date": "2027-04-08",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/beethovens-violin?occurrence=cmuomnm7c002hvedivypm3m8u",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Beach Bunny: Out of Office Tour with special guest Daisy Grenade",
+    "date": "2027-04-09",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/beach-bunny-out-of-office-tour-with-special-guest-daisy-grenade",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Lang Lang, piano",
+    "date": "2027-04-10",
+    "showtime": 1300,
+    "link": "https://eventstoronto.ca/event/lang-lang-piano",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Beethoven’s Violin",
+    "date": "2027-04-10",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/beethovens-violin?occurrence=cmuomnm8u002jvediycvfchnn",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Beethoven’s Violin",
+    "date": "2027-04-11",
+    "showtime": 1500,
+    "link": "https://eventstoronto.ca/event/beethovens-violin?occurrence=cmuomnmae002lvedif0cmmn89",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
   },
   {
     "title": "HELENA DELAND /support Le Ren",
@@ -190,6 +1400,46 @@
     "venue": "Main Hall"
   },
   {
+    "title": "DIIV-ZIRP! The World",
+    "date": "2027-04-13",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/diiv",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Mozart & Bruckner",
+    "date": "2027-04-15",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/mozart-bruckner?occurrence=cmuomnmqs002pvedivhbtz2ul",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Scott Bradlee's Postmodern Jukebox - The Future Is Vintage World Tour",
+    "date": "2027-04-15",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/scott-bradlees-postmodern-jukebox-the-future-is-vintage-world-tour",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Toronto Mass Choir with Karen Burke, conductor and Christopher Dawes, organist",
+    "date": "2027-04-16",
+    "showtime": 1200,
+    "link": "https://eventstoronto.ca/event/toronto-mass-choir-with-karen-burke-conductor-and-christopher-dawes-or",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
     "title": "Gwenifer Raymond",
     "date": "2027-04-16",
     "showtime": 1900,
@@ -198,6 +1448,66 @@
     "source": "The Great Hall",
     "event_type": "music",
     "venue": "Longboat Hall"
+  },
+  {
+    "title": "Racing Mount Pleasant",
+    "date": "2027-04-16",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/racing-mount-pleasant-2",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Classic Albums Live: Supertramp",
+    "date": "2027-04-16",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/classic-albums-live-supertramp",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Gershwin’s An American in Paris",
+    "date": "2027-04-17",
+    "showtime": 1500,
+    "link": "https://eventstoronto.ca/event/gershwins-an-american-in-paris",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Mozart & Bruckner",
+    "date": "2027-04-17",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/mozart-bruckner?occurrence=cmuomnmsb002rvedi1bu1k3q6",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Bayaan - The Safar Tour",
+    "date": "2027-04-18",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/bayaan-the-safar-tour",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Ha*Ash - No Me Hablen de Amor",
+    "date": "2027-04-20",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/haash-no-me-hablen-de-amor",
+    "runtime": 0,
+    "source": "Meridian Hall",
+    "event_type": "music",
+    "venue": "Meridian Hall"
   },
   {
     "title": "Rio Romeo – Personal Slot Machine Tour",
@@ -210,6 +1520,216 @@
     "venue": "Main Hall"
   },
   {
+    "title": "Foy Vance World Tour 2026 & 2027",
+    "date": "2027-04-21",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/foy-vance-world-tour-2026-2027",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "BLOK3 North America Tour",
+    "date": "2027-04-21",
+    "showtime": 2030,
+    "link": "https://eventstoronto.ca/event/blok3-north-america-tour",
+    "runtime": 0,
+    "source": "Meridian Hall",
+    "event_type": "music",
+    "venue": "Meridian Hall"
+  },
+  {
+    "title": "The Growlers - City Club Live",
+    "date": "2027-04-22",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/the-growlers-city-club-live",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Murdoch Mysteries in Concert: Celebrating 20 Years",
+    "date": "2027-04-24",
+    "showtime": 1400,
+    "link": "https://eventstoronto.ca/event/murdoch-mysteries-in-concert-celebrating-20-years?occurrence=cmuomnzrl007nvedims4ghoyi",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "The Chats US TOUR",
+    "date": "2027-04-24",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/the-chats-us-tour",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Murdoch Mysteries in Concert: Celebrating 20 Years",
+    "date": "2027-04-24",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/murdoch-mysteries-in-concert-celebrating-20-years?occurrence=cmuomnzt3007pvedi9a2j5i8u",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Wagner & R. Strauss",
+    "date": "2027-04-29",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/wagner-r-strauss?occurrence=cmuomnn7e002vvedihj57zhc4",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Wagner & R. Strauss",
+    "date": "2027-04-30",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/wagner-r-strauss?occurrence=cmuomnn8w002xvedizquntwol",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Shygirl - SWALLOW! LIVE",
+    "date": "2027-04-30",
+    "showtime": 2100,
+    "link": "https://eventstoronto.ca/event/shygirl-swallow-live",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Symphonic Singapalooza",
+    "date": "2027-05-02",
+    "showtime": 1100,
+    "link": "https://eventstoronto.ca/event/symphonic-singapalooza-2",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Symphonic Singapalooza",
+    "date": "2027-05-02",
+    "showtime": 1330,
+    "link": "https://eventstoronto.ca/event/symphonic-singapalooza?occurrence=cmuomntss005hvediwofsxip2",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Symphonic Singapalooza",
+    "date": "2027-05-02",
+    "showtime": 1600,
+    "link": "https://eventstoronto.ca/event/symphonic-singapalooza?occurrence=cmuomntub005jvedi0czvj0ek",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Frank Turner & The Sleeping Souls: Last Evenings World Tour",
+    "date": "2027-05-02",
+    "showtime": 1830,
+    "link": "https://eventstoronto.ca/event/frank-turner-the-sleeping-souls-last-evenings-world-tour",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "elbow",
+    "date": "2027-05-04",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/elbow",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "elbow",
+    "date": "2027-05-05",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/elbow-2",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "George Dalaras The Classics Tour",
+    "date": "2027-05-06",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/george-dalaras-the-classics-tour",
+    "runtime": 0,
+    "source": "Meridian Hall",
+    "event_type": "music",
+    "venue": "Meridian Hall"
+  },
+  {
+    "title": "The Glenn Miller Orchestra",
+    "date": "2027-05-07",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/the-glenn-miller-orchestra",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Ocean in Concert",
+    "date": "2027-05-08",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/ocean-in-concert?occurrence=cmuomo08d007tvedif5ajdoy0",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Ocean in Concert",
+    "date": "2027-05-09",
+    "showtime": 1400,
+    "link": "https://eventstoronto.ca/event/ocean-in-concert?occurrence=cmuomo09w007vvedisci446ew",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Hazlett",
+    "date": "2027-05-09",
+    "showtime": 1900,
+    "link": "https://eventstoronto.ca/event/hazlett?occurrence=cmveruhla00luve17bbte8uvn",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Hazlett",
+    "date": "2027-05-09",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/hazlett?occurrence=cmx47jk45009kvej5o951s11t",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
     "title": "Clap Your Hands Say Yeah",
     "date": "2027-05-11",
     "showtime": 1900,
@@ -218,5 +1738,365 @@
     "source": "The Great Hall",
     "event_type": "music",
     "venue": "Main Hall"
+  },
+  {
+    "title": "Mass of the Fermenting Dregs",
+    "date": "2027-05-12",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/mass-of-the-fermenting-dregs",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Pictures at an Exhibition",
+    "date": "2027-05-13",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/pictures-at-an-exhibition?occurrence=cmuomnnq60031vedit23i3np4",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Yo-Yo Ma Returns",
+    "date": "2027-05-14",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/yo-yo-ma-returns",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Jonah Kagen",
+    "date": "2027-05-14",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/jonah-kagen-2",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Pictures at an Exhibition",
+    "date": "2027-05-15",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/pictures-at-an-exhibition?occurrence=cmuomnnro0033vedil92vxrbo",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Pictures at an Exhibition",
+    "date": "2027-05-16",
+    "showtime": 1500,
+    "link": "https://eventstoronto.ca/event/pictures-at-an-exhibition?occurrence=cmuomnnt50035vedi1pdrei7z",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Amadeus Choir with Kathleen Allan, conductor and Laurence Williams, organist",
+    "date": "2027-05-17",
+    "showtime": 1200,
+    "link": "https://eventstoronto.ca/event/amadeus-choir-with-kathleen-allan-conductor-and-laurence-williams-orga",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Hisaishi’s Piano",
+    "date": "2027-05-20",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/hisaishis-piano?occurrence=cmuomnwlu0069vedi98959brb",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Hisaishi’s Piano",
+    "date": "2027-05-21",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/hisaishis-piano?occurrence=cmuomnwnc006bvedis1k3emha",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Hisaishi’s Piano",
+    "date": "2027-05-22",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/hisaishis-piano?occurrence=cmuomnwov006dvedijetfx994",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Agnes Obel",
+    "date": "2027-05-22",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/agnes-obel",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Swing is the Thing",
+    "date": "2027-05-26",
+    "showtime": 1400,
+    "link": "https://eventstoronto.ca/event/swing-is-the-thing?occurrence=cmuomnriv004nvedil567iemw",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Swing is the Thing",
+    "date": "2027-05-26",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/swing-is-the-thing?occurrence=cmuomnrkb004pvediixxun15y",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Swing is the Thing",
+    "date": "2027-05-27",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/swing-is-the-thing?occurrence=cmuomnrlo004rvedivxuidplj",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Tchaikovsky’s Pathétique with the National Arts Centre Orchestra",
+    "date": "2027-05-28",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/tchaikovskys-pathetique-with-the-national-arts-centre-orchestra",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Wicked Part One In Concert: Film With Live Orchestra",
+    "date": "2027-05-29",
+    "showtime": 1300,
+    "link": "https://eventstoronto.ca/event/wicked-part-one-in-concert-film-with-live-orchestra?occurrence=cmukpaca50022vefjqlmlco68",
+    "runtime": 0,
+    "source": "Meridian Hall",
+    "event_type": "music",
+    "venue": "Meridian Hall"
+  },
+  {
+    "title": "Wicked Part One In Concert: Film With Live Orchestra",
+    "date": "2027-05-29",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/wicked-part-one-in-concert-film-with-live-orchestra?occurrence=cmumy4axe00cdvejpm61m36u2",
+    "runtime": 0,
+    "source": "Meridian Hall",
+    "event_type": "music",
+    "venue": "Meridian Hall"
+  },
+  {
+    "title": "Ty Segall",
+    "date": "2027-05-29",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/ty-segall",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Rachmaninoff Symphony No. 2",
+    "date": "2027-06-03",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/rachmaninoff-symphony-no-2?occurrence=cmuomno8b0039vedisgics28a",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Rachmaninoff Symphony No. 2",
+    "date": "2027-06-05",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/rachmaninoff-symphony-no-2?occurrence=cmuomno9u003bvedia2h4nx6t",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Rachmaninoff Symphony No. 2",
+    "date": "2027-06-06",
+    "showtime": 1500,
+    "link": "https://eventstoronto.ca/event/rachmaninoff-symphony-no-2?occurrence=cmuomnobb003dvedi0d7h982w",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Sheku Kanneh-Mason Returns",
+    "date": "2027-06-10",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/sheku-kanneh-mason-returns?occurrence=cmuomnoqd003hvediwtodzj0i",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Sheku Kanneh-Mason Returns",
+    "date": "2027-06-12",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/sheku-kanneh-mason-returns?occurrence=cmuomnorv003jvedifpj3cxeb",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Mahler’s Eighth",
+    "date": "2027-06-17",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/mahlers-eighth?occurrence=cmuomnp76003nvedi1cf9ygk5",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Mahler’s Eighth",
+    "date": "2027-06-19",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/mahlers-eighth?occurrence=cmuomnp8o003pvedi0nrzcm0j",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Spotlight on Broadway: Cheyenne Jackson",
+    "date": "2027-06-23",
+    "showtime": 1400,
+    "link": "https://eventstoronto.ca/event/spotlight-on-broadway-cheyenne-jackson?occurrence=cmuomnrza004vvedi01hu2dgy",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Spotlight on Broadway: Cheyenne Jackson",
+    "date": "2027-06-23",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/spotlight-on-broadway-cheyenne-jackson?occurrence=cmuomns0t004xvedigw5ynmgv",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Whitney: Light Upon The Lake (10th Anniversary Tour)",
+    "date": "2027-06-23",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/whitney-light-upon-the-lake-10th-anniversary-tour",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "Spotlight on Broadway: Cheyenne Jackson",
+    "date": "2027-06-24",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/spotlight-on-broadway-cheyenne-jackson?occurrence=cmuomns2b004zvedivzjxxk0j",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "TSO x K-pop: SM CLASSICS LIVE",
+    "date": "2027-06-29",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/tso-x-k-pop-sm-classics-live?occurrence=cmuomo14n0083vediinfmd1qg",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "TSO x K-pop: SM CLASSICS LIVE",
+    "date": "2027-06-30",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/tso-x-k-pop-sm-classics-live?occurrence=cmuomo1670085vedilmkkl1pt",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Final Fantasy XIV Orchestra Concert 2027",
+    "date": "2027-07-07",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/final-fantasy-xiv-orchestra-concert-2027?occurrence=cmx7y36ml005jveul1ktwhere",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Final Fantasy XIV Orchestra Concert 2027",
+    "date": "2027-07-08",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/final-fantasy-xiv-orchestra-concert-2027?occurrence=cmx7y36mo005lveulajb96dxr",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Tony Ann",
+    "date": "2027-09-26",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/tony-ann",
+    "runtime": 0,
+    "source": "Danforth Music Hall",
+    "event_type": "music",
+    "venue": "Danforth Music Hall"
+  },
+  {
+    "title": "The Legend of Zelda™",
+    "date": "2027-10-21",
+    "showtime": 1930,
+    "link": "https://eventstoronto.ca/event/the-legend-of-zelda",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
+  },
+  {
+    "title": "Evgeny Kissin",
+    "date": "2028-04-25",
+    "showtime": 2000,
+    "link": "https://eventstoronto.ca/event/evgeny-kissin",
+    "runtime": 0,
+    "source": "Roy Thomson Hall",
+    "event_type": "music",
+    "venue": "Roy Thomson Hall"
   }
 ]

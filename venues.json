@@ -9,6 +9,10 @@
     "Hot Docs": { "tracker": "hotdocs" }
   },
   "music": {
-    "The Great Hall": { "scraper": "scrape_local_music" }
+    "The Great Hall": { "scraper": "scrape_local_music" },
+    "Lee's Palace": { "scraper": "scrape_lees_palace" },
+    "Danforth Music Hall": { "eventsToronto": "the-danforth-music-hall" },
+    "Meridian Hall": { "eventsToronto": "meridian-hall" },
+    "Roy Thomson Hall": { "eventsToronto": "roy-thomson-hall" }
   }
 }
